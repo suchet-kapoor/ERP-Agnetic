@@ -28,7 +28,7 @@ test('ids are unique kebab-case', () => {
 });
 test('each entry has valid fields', () => {
   for (const d of data) {
-    for (const k of ['id','country','place','newYearName','whenText','summary','funFact','emoji'])
+    for (const k of ['id','country','place','newYearName','whenText','summary','funFact'])
       assert.ok(str(d[k]), `${d.id}: ${k}`);
     if ('food' in d) { assert.ok(str(d.food), `${d.id}: food`); assert.ok(!/not covered/i.test(d.food), `${d.id}: placeholder food`); }
     assert.ok(REGIONS.includes(d.region), `${d.id}: region`);

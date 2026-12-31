@@ -14,12 +14,16 @@
     ],
     "food": "Black bun and shortbread are classic Scottish Hogmanay treats.",
     "funFact": "In 2003-04 high winds cancelled most Hogmanay events in Scotland, but the Stonehaven fireballs went ahead, with 42 swingers and about 6,000 watchers.",
-    "emoji": "🔥",
     "sources": [
       "https://en.wikipedia.org/wiki/Hogmanay",
       "https://en.wikipedia.org/wiki/Stonehaven",
       "https://www.stonehavenfireballs.co.uk/"
-    ]
+    ],
+    "line": "Fire swung on chains down the High Street.",
+    "dateShort": "31 DEC",
+    "bg": "#06080d",
+    "accent": "#ff7a1a",
+    "ink": "#f3ece0"
   },
   {
     "id": "burning-of-the-clavie-burghead-scotland",
@@ -35,10 +39,14 @@
       "The crew hands out smouldering embers to certain households"
     ],
     "funFact": "The church courts rebuked the village's young men for the custom in 1689, yet it survived.",
-    "emoji": "🔥",
     "sources": [
       "https://en.wikipedia.org/wiki/Burghead"
-    ]
+    ],
+    "line": "A barrel of burning tar, carried round the old town.",
+    "dateShort": "11 JAN",
+    "bg": "#0c0704",
+    "accent": "#e8431c",
+    "ink": "#f3ece0"
   },
   {
     "id": "enkutatash-entoto-raguel-ethiopia",
@@ -55,11 +63,15 @@
     ],
     "food": "Injera (flat bread) with wat (sauce). Chicken doro wat is the classic family dish.",
     "funFact": "By tradition, Queen Makeda of Sheba returned to Ethiopia on 11 September and her followers welcomed her with jewels. Enkutatash means \"gift of jewels\".",
-    "emoji": "🌼",
     "sources": [
       "https://en.wikipedia.org/wiki/Enkutatash",
       "https://en.wikipedia.org/wiki/Mount_Entoto"
-    ]
+    ],
+    "line": "Daisies for friends, high above Addis Ababa.",
+    "dateShort": "11 SEP",
+    "bg": "#0d2a14",
+    "accent": "#ffd21f",
+    "ink": "#f6f1dc"
   },
   {
     "id": "songkran-luang-prabang-laos",
@@ -76,11 +88,15 @@
     ],
     "food": "Sticky rice is a staple at Lao celebrations.",
     "funFact": "Lao New Year is part of the wider Songkran tradition shared across mainland Southeast Asia.",
-    "emoji": "💦",
     "sources": [
       "https://en.wikipedia.org/wiki/Songkran",
       "https://en.wikipedia.org/wiki/Luang_Prabang"
-    ]
+    ],
+    "line": "Pour water over the Buddha, then over each other.",
+    "dateShort": "APR",
+    "bg": "#06303a",
+    "accent": "#7fe3d6",
+    "ink": "#eefaf7"
   },
   {
     "id": "tsagaan-sar-mongolia",
@@ -98,10 +114,14 @@
     ],
     "food": "Ul boov, mutton, rice with curds, dairy products and buuz dumplings.",
     "funFact": "Marco Polo described the Mongols dressing entirely in white for their new year feast in the 13th century, because white clothing was thought lucky.",
-    "emoji": "🌙",
     "sources": [
       "https://en.wikipedia.org/wiki/Tsagaan_Sar"
-    ]
+    ],
+    "line": "The White Moon: a feast of dumplings and dairy.",
+    "dateShort": "FEB",
+    "bg": "#0b1220",
+    "accent": "#f4f1e8",
+    "ink": "#f4f1e8"
   },
   {
     "id": "newroz-palangan-iran",
@@ -118,11 +138,15 @@
       "Retelling the legend of a blacksmith who led villagers against a tyrant king and lit fires to celebrate"
     ],
     "funFact": "Residents of Palangan speak the endangered Hawrami dialect of Gorani, and the village was once an administrative centre of the Ardalan principality.",
-    "emoji": "🔥",
     "sources": [
       "https://en.wikipedia.org/wiki/Palangan,_Kurdistan",
       "https://en.wikipedia.org/wiki/Newroz_as_celebrated_by_Kurds"
-    ]
+    ],
+    "line": "Fires lit at dusk for the first day of spring.",
+    "dateShort": "20 MAR",
+    "bg": "#14070a",
+    "accent": "#ff3d2e",
+    "ink": "#f7e9e4"
   },
   {
     "id": "ano-viejo-sangolqui-ecuador",
@@ -139,11 +163,15 @@
       "Men dressed as widows (viudas) mourn the dying old year, and a satirical \"testament\" is read"
     ],
     "funFact": "The first recorded burning of años viejos in Ecuador dates from 1842.",
-    "emoji": "🔥",
     "sources": [
       "https://es.wikipedia.org/wiki/A%C3%B1o_viejo",
       "https://en.wikipedia.org/wiki/Sangolqu%C3%AD"
-    ]
+    ],
+    "line": "Effigies of the old year, burned at midnight.",
+    "dateShort": "31 DEC",
+    "bg": "#150a05",
+    "accent": "#ffb347",
+    "ink": "#f6ead9"
   },
   {
     "id": "junkanoo-bahamas",
@@ -160,10 +188,14 @@
     ],
     "food": "Conch fritters and other Bahamian seafood.",
     "funFact": "Junkanoo began in the era of slavery and is also practised in Jamaica and Belize.",
-    "emoji": "🥁",
     "sources": [
       "https://en.wikipedia.org/wiki/Junkanoo"
-    ]
+    ],
+    "line": "Cowbells, drums and handmade costumes before sunrise.",
+    "dateShort": "1 JAN",
+    "bg": "#07224a",
+    "accent": "#ff2d95",
+    "ink": "#fff4cf"
   },
   {
     "id": "namahage-oga-japan",
@@ -180,11 +212,15 @@
       "The Namahage Sedo Festival at Shinzan Shrine, held since 1964, takes place in February"
     ],
     "funFact": "The name likely comes from \"fire rash peeling\": the blisters people got from sitting idly by the hearth. An old refrain was \"Blisters peeled yet?\"",
-    "emoji": "👹",
     "sources": [
       "https://en.wikipedia.org/wiki/Namahage",
       "https://en.wikipedia.org/wiki/Oga,_Akita"
-    ]
+    ],
+    "line": "Ogres knock on the door and ask about crybabies.",
+    "dateShort": "31 DEC",
+    "bg": "#0a0f18",
+    "accent": "#c8201a",
+    "ink": "#eef0f2"
   },
   {
     "id": "ogoh-ogoh-kesiman-denpasar-bali",
@@ -200,11 +236,15 @@
       "On Nyepi itself, no one is allowed onto beaches or streets, and Bali's only airport closes"
     ],
     "funFact": "Early ogoh-ogoh from Banjar Kedaton in Kesiman Petilan were called onggokan, and mating dogs were a popular form, since Sasih Kesanga, the month of the Tawur Kesanga rite, is seen as the dogs' mating season.",
-    "emoji": "🗿",
     "sources": [
       "https://en.wikipedia.org/wiki/Ogoh-ogoh",
       "https://en.wikipedia.org/wiki/Nyepi"
-    ]
+    ],
+    "line": "Giant statues parade, then a whole island goes silent.",
+    "dateShort": "MAR",
+    "bg": "#0b0614",
+    "accent": "#f2a900",
+    "ink": "#f4ead2"
   },
   {
     "id": "pohela-boishakh-ramna-batamul-dhaka-bangladesh",
@@ -221,11 +261,15 @@
       "Shopkeepers mark Haal Khata by closing the old accounts and opening a new ledger"
     ],
     "funFact": "Ramna Park was built in the British colonial era around a lake, and it hosts Dhaka's Bengali New Year celebrations every year.",
-    "emoji": "🎶",
     "sources": [
       "https://en.wikipedia.org/wiki/Ramna_Park",
       "https://en.wikipedia.org/wiki/Pohela_Boishakh"
-    ]
+    ],
+    "line": "Dawn music under a banyan tree, in red and white.",
+    "dateShort": "14 APR",
+    "bg": "#f3ead7",
+    "accent": "#d1121c",
+    "ink": "#2a0a0c"
   },
   {
     "id": "sardine-drop-eastport-maine",
@@ -241,10 +285,14 @@
       "Welcoming the year in the easternmost city of the continental United States"
     ],
     "funFact": "Eastport is named for being the easternmost port in the United States.",
-    "emoji": "🐟",
     "sources": [
       "https://en.wikipedia.org/wiki/Eastport,_Maine"
-    ]
+    ],
+    "line": "A sardine drops at midnight in the easternmost city.",
+    "dateShort": "31 DEC",
+    "bg": "#0a1a22",
+    "accent": "#c9d6dc",
+    "ink": "#eef3f5"
   },
   {
     "id": "willkakuti-tiwanaku-bolivia",
@@ -260,11 +308,15 @@
       "Counting years on the Aymara calendar, where 2013 was year 5521"
     ],
     "funFact": "Bolivia made the day a national holiday in 2009.",
-    "emoji": "🌞",
     "sources": [
       "https://en.wikipedia.org/wiki/Willkakuti",
       "https://en.wikipedia.org/wiki/Tiwanaku"
-    ]
+    ],
+    "line": "The return of the sun, on the winter solstice.",
+    "dateShort": "21 JUN",
+    "bg": "#150d24",
+    "accent": "#ffcf5a",
+    "ink": "#f6efe0"
   },
   {
     "id": "kiritimati-first-new-year-kiribati",
@@ -280,11 +332,15 @@
       "Living on a date line moved on purpose, so the island sits on the western side"
     ],
     "funFact": "Kiribati realigned the International Date Line in 1995, which put Kiritimati west of it even though it lies east of the 180th meridian.",
-    "emoji": "🌅",
     "sources": [
       "https://en.wikipedia.org/wiki/Kiritimati",
       "https://en.wikipedia.org/wiki/New_Year%27s_Eve"
-    ]
+    ],
+    "line": "UTC+14. The year turns here before almost anywhere.",
+    "dateShort": "31 DEC",
+    "bg": "#001a2c",
+    "accent": "#ffe27a",
+    "ink": "#eaf4f8"
   },
   {
     "id": "gisborne-first-sunrise-new-zealand",
@@ -300,11 +356,15 @@
       "Joining the town's new year festival"
     ],
     "funFact": "The \"first city to see the sun\" title is debated, since Nuku'alofa in Tonga and Apia in Samoa receive the sun at almost the same time.",
-    "emoji": "🌄",
     "sources": [
       "https://en.wikipedia.org/wiki/Gisborne,_New_Zealand",
       "https://en.wikipedia.org/wiki/New_Year%27s_Eve"
-    ]
+    ],
+    "line": "First city on Earth to see the new year sun.",
+    "dateShort": "1 JAN",
+    "bg": "#2a0f1a",
+    "accent": "#ff9966",
+    "ink": "#fbeee6"
   },
   {
     "id": "bisket-jatra-bhaktapur-nepal",
@@ -321,10 +381,14 @@
     ],
     "food": "Juju dhau, the creamy \"king curd\" of Bhaktapur.",
     "funFact": "In Bhaktapur and Thimi, Biska is the main celebration of the year.",
-    "emoji": "🛞",
     "sources": [
       "https://en.wikipedia.org/wiki/Bisket_Jatra",
       "https://en.wikipedia.org/wiki/Bhaktapur"
-    ]
+    ],
+    "line": "A tall pole, a long banner and chariots of deities.",
+    "dateShort": "APR",
+    "bg": "#1c0a05",
+    "accent": "#d4381e",
+    "ink": "#f6e8dc"
   }
 ]

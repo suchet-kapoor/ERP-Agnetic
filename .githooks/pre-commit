@@ -1,0 +1,8 @@
+#!/bin/sh
+# Runs the full test suite (including the anti-slop rules in test/slop.test.mjs).
+# Enable once per clone with: npm run hooks
+if ! npm test --silent; then
+  echo >&2
+  echo "pre-commit: tests failed, commit aborted. Fix the failures above (rules: docs/SLOP.md)." >&2
+  exit 1
+fi

@@ -1,54 +1,123 @@
 import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 
 const root = new URL('../', import.meta.url);
 const p = (f) => new URL(f, root);
 const data = JSON.parse(readFileSync(p('src/data/celebrations.json'), 'utf8'));
+const mod = () => import(new URL('scripts/build.mjs', root));
 let index;
 before(() => {
   execFileSync('node', ['scripts/build.mjs'], { cwd: root, stdio: 'pipe' });
   index = readFileSync(p('dist/index.html'), 'utf8');
 });
+const reelHtml = (id) => {
+  const m = index.match(new RegExp(`<section class="reel" id="${id}"[\\s\\S]*?</section>`));
+  assert.ok(m, `reel ${id}`);
+  return m[0];
+};
 
-test('build outputs index, assets and one page per entry', () => {
-  for (const f of ['dist/index.html','dist/style.css','dist/app.js']) assert.ok(existsSync(p(f)), f);
-  for (const d of data) assert.ok(existsSync(p(`dist/c/${d.id}.html`)), d.id);
+test('build outputs a single index plus assets, no per-entry pages', () => {
+  for (const f of ['dist/index.html', 'dist/style.css', 'dist/app.js']) assert.ok(existsSync(p(f)), f);
+  assert.ok(!existsSync(p('dist/c')), 'dist/c must not exist');
+  assert.ok(!existsSync(p('dist/filter.js')));
+  assert.ok(!existsSync(p('src/site/filter.js')));
 });
-test('index lists every entry without JS and links to its page', () => {
-  for (const d of data) assert.ok(index.includes(`href="c/${d.id}.html"`), d.id);
-});
-test('every page has lang, single h1, skip link, viewport, no external requests', () => {
-  const pages = ['dist/index.html', ...data.map(d => `dist/c/${d.id}.html`)];
-  for (const f of pages) {
-    const h = readFileSync(p(f), 'utf8');
-    assert.match(h, /<html lang="en"/, f);
-    assert.equal((h.match(/<h1[\s>]/g) || []).length, 1, f);
-    assert.match(h, /class="skip-link"/, f);
-    assert.match(h, /name="viewport"/, f);
-    assert.ok(!/(src|href)="https?:\/\/[^"]*\.(css|js|woff2?)"/.test(h), `${f}: external asset`);
+test('index has 16 reels with ids, labelled h2 and aria-hidden canvas', () => {
+  assert.equal(data.length, 16);
+  assert.equal((index.match(/<section class="reel"/g) || []).length, 16);
+  for (const d of data) {
+    const r = reelHtml(d.id);
+    assert.equal((r.match(/<h2[\s>]/g) || []).length, 1, d.id);
+    assert.match(r, new RegExp(`aria-labelledby="h-${d.id}"`));
+    assert.match(r, new RegExp(`<h2 id="h-${d.id}">`));
+    assert.match(r, /<canvas class="scene" aria-hidden="true"/);
+    assert.match(r, /data-bg="#/);
+    assert.ok(r.includes(`--accent:${d.accent}`));
+    assert.ok(r.includes(`<p class="line">`));
   }
 });
-test('home has labelled filter controls', () => {
-  for (const id of ['region','month','search']) assert.match(index, new RegExp(`<label[^>]*for="${id}"`));
+test('page basics: lang, single h1, skip link, viewport, no external requests, no emoji', () => {
+  assert.match(index, /<html lang="en"/);
+  assert.equal((index.match(/<h1[\s>]/g) || []).length, 1);
+  assert.match(index, /<h1>Sixteen new years<\/h1>/);
+  assert.match(index, /class="skip-link" href="#main"/);
+  assert.match(index, /<main id="main"/);
+  assert.match(index, /name="viewport"/);
+  const outside = index.replace(/<a [^>]*href="https:\/\/[^"]*"[^>]*>/g, '');
+  assert.ok(!/(src|href)="(https?:)?\/\//.test(outside), 'external request');
+  assert.ok(!/url\(|@import|https?:\/\//.test(readFileSync(p('dist/style.css'), 'utf8')));
+  assert.ok(!/\p{Extended_Pictographic}/u.test(index));
 });
-test('CSS honors reduced motion and focus', () => {
+test('each reel has no-JS details, JS-only More button and a sheet dialog with the same content', async () => {
+  const { escapeHtml } = await mod();
+  for (const d of data) {
+    const r = reelHtml(d.id);
+    assert.match(r, /<details class="nojs-more">/);
+    assert.match(r, /<button type="button" class="more" data-js-only hidden aria-expanded="false"/);
+    assert.match(r, new RegExp(`<dialog class="sheet" id="sheet-${d.id}" aria-labelledby="s-${d.id}">`));
+    const count = (s) => r.split(s).length - 1;
+    assert.equal(count(`href="${d.sources[0]}"`), 2, 'sources in details and dialog');
+    assert.equal(count(escapeHtml(d.funFact)), 2);
+  }
+});
+test('chapter nav has 16 hidden-until-JS buttons with labels and targets', () => {
+  const nav = index.match(/<nav class="chapters" aria-label="Places">[\s\S]*?<\/nav>/)[0];
+  const buttons = nav.match(/<button [^>]*>/g);
+  assert.equal(buttons.length, 16);
+  for (const d of data) {
+    const b = buttons.find((x) => x.includes(`data-target="${d.id}"`));
+    assert.ok(b, d.id);
+    assert.match(b, /data-js-only hidden/);
+    assert.ok(b.includes(`aria-label="${d.place}"`) || b.includes(`aria-label="${d.place.replace(/&/g, '&amp;')}"`), d.id);
+  }
+  assert.ok(nav.includes('--dot:'));
+});
+test('visible words per reel (title, line, timecode) are at most 25', () => {
+  for (const d of data) {
+    const n = [d.newYearName, d.line, d.dateShort, d.place].join(' ').split(/\s+/).length;
+    assert.ok(n <= 25, `${d.id}: ${n} words`);
+  }
+});
+test('scripts: scenes in sorted order, then app.js, all deferred', () => {
+  const srcs = [...index.matchAll(/<script src="([^"]+)" defer><\/script>/g)].map((m) => m[1]);
+  assert.equal(srcs.at(-1), 'app.js');
+  const dir = p('src/site/scenes/');
+  const scenes = existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.js')).sort() : [];
+  assert.deepEqual(srcs.slice(0, -1), scenes.map((f) => `scenes/${f}`));
+  for (const s of srcs) assert.ok(existsSync(p(`dist/${s}`)), s);
+  assert.equal((index.match(/<script/g) || []).length, srcs.length);
+});
+test('ORDER covers every id exactly once and drives reel order', async () => {
+  const { ORDER, checkOrder } = await mod();
+  assert.deepEqual([...ORDER].sort(), data.map((d) => d.id).sort());
+  assert.equal(new Set(ORDER).size, ORDER.length);
+  const found = [...index.matchAll(/<section class="reel" id="([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(found, ORDER);
+  assert.equal(ORDER[0], 'kiritimati-first-new-year-kiribati');
+  assert.throws(() => checkOrder(data, ORDER.slice(1)), /ORDER is missing id\(s\): kiritimati/);
+  assert.throws(() => checkOrder(data, [...ORDER, 'nope']), /unknown id "nope"/);
+  assert.throws(() => checkOrder(data, [...ORDER, ORDER[0]]), /twice/);
+});
+test('CSS honors reduced motion, focus, snap, flat chrome and system fonts', () => {
   const css = readFileSync(p('dist/style.css'), 'utf8');
-  assert.match(css, /prefers-reduced-motion/);
-  assert.match(css, /:focus-visible/);
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
+  assert.match(css, /:focus-visible\s*\{\s*outline: 3px solid var\(--accent\)/);
+  assert.match(css, /scroll-snap-type: y mandatory/);
+  assert.match(css, /100svh/);
+  assert.match(css, /clamp\(2rem, 11vw, 11rem\)/);
+  assert.ok(!/h2[^{]*\{[^}]*overflow-wrap: anywhere/.test(css), "titles must not break mid-word");
+  assert.match(css, /\.js \.nojs-more \{ display: none; \}/);
+  assert.ok(!/gradient|backdrop-filter|box-shadow/.test(css));
+  assert.ok(!/Inter\b|Roboto|Poppins|Space Grotesk|Montserrat/.test(css));
 });
 test('data is HTML-escaped', async () => {
-  const { escapeHtml } = await import(new URL('scripts/build.mjs', root));
+  const { escapeHtml } = await mod();
   assert.equal(escapeHtml('<b a="x">&\'</b>'), '&lt;b a=&quot;x&quot;&gt;&amp;&#39;&lt;/b&gt;');
 });
-test('filter form is hidden in HTML and scripts load filter.js before app.js', () => {
-  assert.match(index, /<form[^>]*id="filters"[^>]*\shidden/);
-  assert.ok(existsSync(p('dist/filter.js')));
-  assert.ok(index.indexOf('src="filter.js"') !== -1 && index.indexOf('src="filter.js"') < index.indexOf('src="app.js"'));
-});
-test('build fails with a clear error on invalid data', async () => {
-  const { validate, safeHref } = await import(new URL('scripts/build.mjs', root));
+test('validate fails with clear errors on invalid data', async () => {
+  const { validate, safeHref } = await mod();
   const good = data[0];
   assert.doesNotThrow(() => validate([good]));
   assert.throws(() => validate([{ ...good, id: '../evil' }]), /id must be kebab-case/);
@@ -56,13 +125,23 @@ test('build fails with a clear error on invalid data', async () => {
   assert.throws(() => validate([{ ...good, sources: ['http://example.com'] }]), /https:\/\//);
   assert.throws(() => validate([{ ...good, summary: '' }]), /"summary"/);
   assert.throws(() => validate([good, good]), /duplicate id/);
+  assert.throws(() => validate([{ ...good, line: 'one two three four five six seven eight nine ten eleven twelve thirteen' }]), /"line" must be at most 12 words/);
+  assert.throws(() => validate([{ ...good, line: '' }]), /"line"/);
+  assert.throws(() => validate([{ ...good, dateShort: undefined }]), /"dateShort"/);
+  for (const k of ['bg', 'accent', 'ink']) assert.throws(() => validate([{ ...good, [k]: 'red' }]), new RegExp(`"${k}" must be a hex`));
+  assert.throws(() => validate([{ ...good, emoji: 'x' }]), /emoji/);
+  assert.throws(() => validate([{ ...good, funFact: 'Party \u{1F389}' }]), /contains an emoji/);
   assert.equal(safeHref('javascript:alert(1)'), null);
 });
-test('build() rejects an invalid data file', async () => {
+test('build() rejects an invalid data file and an incomplete data set', async () => {
   const { mkdtempSync, writeFileSync } = await import('node:fs');
   const { tmpdir } = await import('node:os');
-  const { build } = await import(new URL('scripts/build.mjs', root));
+  const { build } = await mod();
   const dir = mkdtempSync(`${tmpdir()}/nyaw-`);
   writeFileSync(`${dir}/bad.json`, JSON.stringify([{ ...data[0], sources: ['javascript:alert(1)'] }]));
   assert.throws(() => build(`${dir}/bad.json`, `${dir}/out`), /Invalid entry 0/);
+  writeFileSync(`${dir}/short.json`, JSON.stringify(data.slice(1)));
+  assert.throws(() => build(`${dir}/short.json`, `${dir}/out`), /ORDER lists unknown id|ORDER is missing/);
+  writeFileSync(`${dir}/extra.json`, JSON.stringify([...data, { ...data[0], id: 'extra-one' }]));
+  assert.throws(() => build(`${dir}/extra.json`, `${dir}/out`), /ORDER is missing id\(s\): extra-one/);
 });

@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "node --test --test-concurrency=1"
+    "test": "node --test --test-concurrency=1",
+    "check": "npm test && npm run build",
+    "hooks": "git config core.hooksPath .githooks"
   },
   "engines": { "node": ">=20" }
 }
