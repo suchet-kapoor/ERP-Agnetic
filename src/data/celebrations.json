@@ -1,0 +1,288 @@
+[
+  {
+    "id": "stonehaven-fireballs-scotland",
+    "country": "Scotland",
+    "place": "Stonehaven, Aberdeenshire",
+    "region": "Europe",
+    "newYearName": "Hogmanay Fireballs",
+    "whenText": "Midnight on 31 December",
+    "month": 12,
+    "summary": "In the small harbour town of Stonehaven, locals swing blazing balls of wire and rags on long chains as they march down the High Street at midnight. It is said to ward off bad spirits.",
+    "traditions": [
+      "Locals make fireballs from chicken wire filled with dry, flammable material",
+      "Swingers march along the High Street from the Mercat Cross to the Cannon and back"
+    ],
+    "food": "Black bun and shortbread are classic Scottish Hogmanay treats.",
+    "funFact": "The fireballs are lit as the Old Town House bell marks the new year.",
+    "emoji": "🔥",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Hogmanay",
+      "https://en.wikipedia.org/wiki/Stonehaven"
+    ]
+  },
+  {
+    "id": "enkutatash-ethiopia",
+    "country": "Ethiopia",
+    "place": "Towns and villages across the Ethiopian highlands",
+    "region": "Africa",
+    "newYearName": "Enkutatash",
+    "whenText": "11 September (12 September in Ethiopian leap years)",
+    "month": 9,
+    "summary": "Ethiopia follows its own calendar, and the new year arrives at the end of the rainy season, when the fields fill with yellow daisies. Families gather, share a feast and welcome the bright new season.",
+    "traditions": [
+      "Yellow meskel daisies bloom around the new year",
+      "Families gather for a festive meal and church services"
+    ],
+    "food": "Injera served with spicy stews called wat.",
+    "funFact": "Ethiopia uses a calendar that is several years behind the Gregorian one.",
+    "emoji": "🌼",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Enkutatash",
+      "https://en.wikipedia.org/wiki/Ethiopian_calendar"
+    ]
+  },
+  {
+    "id": "songkran-luang-prabang-laos",
+    "country": "Laos",
+    "place": "Luang Prabang",
+    "region": "Asia",
+    "newYearName": "Pi Mai Lao (Lao New Year)",
+    "whenText": "Mid-April, over several days",
+    "month": 4,
+    "summary": "In the old royal town of Luang Prabang, the Lao new year is a mix of temple visits and friendly water splashing. People pour water over Buddha images and over each other to wash away the old year.",
+    "traditions": [
+      "Pouring scented water over Buddha statues at temples",
+      "Joyful water splashing in the streets"
+    ],
+    "food": "Sticky rice is a staple at Lao celebrations.",
+    "funFact": "Lao New Year is part of the wider Songkran tradition shared across mainland Southeast Asia.",
+    "emoji": "💦",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Songkran",
+      "https://en.wikipedia.org/wiki/Luang_Prabang"
+    ]
+  },
+  {
+    "id": "tsagaan-sar-mongolia",
+    "country": "Mongolia",
+    "place": "Herder communities of rural Mongolia",
+    "region": "Asia",
+    "newYearName": "Tsagaan Sar (White Moon)",
+    "whenText": "Late January or February, following the lunar calendar",
+    "month": 2,
+    "summary": "Tsagaan Sar is the Mongolian lunar new year. Families visit elders, exchange greetings and share a big meal of dumplings. It marks the end of winter and the start of a new season.",
+    "traditions": [
+      "Younger family members greet their elders with a special respectful greeting",
+      "Visiting relatives and exchanging gifts"
+    ],
+    "food": "Steamed dumplings called buuz.",
+    "funFact": "The name means \"White Moon\" in Mongolian.",
+    "emoji": "🌙",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Tsagaan_Sar"
+    ]
+  },
+  {
+    "id": "nowruz-iran-villages",
+    "country": "Iran",
+    "place": "Villages across Iran",
+    "region": "Middle East",
+    "newYearName": "Nowruz",
+    "whenText": "The spring equinox, around 20 or 21 March",
+    "month": 3,
+    "summary": "Nowruz means \"new day\" and welcomes spring. Families set a table called haft-sin, clean their homes and visit relatives. The day is celebrated across Iran and Central Asia and is on UNESCO's heritage list.",
+    "traditions": [
+      "Setting the haft-sin table with seven symbolic items starting with the letter S",
+      "Spring cleaning and visiting family and neighbours"
+    ],
+    "food": "Sabzi polo with fish is a traditional Nowruz meal.",
+    "funFact": "Nowruz has been celebrated for thousands of years.",
+    "emoji": "🌷",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Nowruz",
+      "https://ich.unesco.org/en/RL/nowruz-00889"
+    ]
+  },
+  {
+    "id": "tet-northern-vietnam-villages",
+    "country": "Vietnam",
+    "place": "Villages of northern Vietnam",
+    "region": "Asia",
+    "newYearName": "Tết Nguyên Đán",
+    "whenText": "Late January or February, following the lunar calendar",
+    "month": 2,
+    "summary": "Tết is Vietnam's biggest holiday. Families clean their homes, honour ancestors, and gather for special foods. Village life slows down as people visit relatives and give children lucky money.",
+    "traditions": [
+      "Honouring ancestors with offerings on the family altar",
+      "Giving children red envelopes with lucky money"
+    ],
+    "food": "Bánh chưng, a square sticky rice cake, is a classic northern Tết dish.",
+    "funFact": "Tết is short for Tết Nguyên Đán, which roughly means \"first morning festival\".",
+    "emoji": "🌸",
+    "sources": [
+      "https://en.wikipedia.org/wiki/T%E1%BA%BFt"
+    ]
+  },
+  {
+    "id": "ano-viejo-ecuador",
+    "country": "Ecuador",
+    "place": "Towns and neighbourhoods across Ecuador",
+    "region": "South America",
+    "newYearName": "Año Viejo",
+    "whenText": "Midnight on 31 December",
+    "month": 12,
+    "summary": "In Ecuador, neighbourhoods build life-size effigies of the \"old year\" and burn them at midnight to leave the past behind. Some people even dress up as the old year's mourning \"widows\".",
+    "traditions": [
+      "Building and displaying Año Viejo effigies on the street",
+      "Burning the effigies at midnight to leave the old year behind"
+    ],
+    "food": "Families share a late-night dinner together.",
+    "funFact": "The effigies often depict politicians or pop-culture figures.",
+    "emoji": "🔥",
+    "sources": [
+      "https://en.wikipedia.org/wiki/New_Year%27s_Eve"
+    ]
+  },
+  {
+    "id": "twelve-grapes-spain",
+    "country": "Spain",
+    "place": "Towns and villages across Spain",
+    "region": "Europe",
+    "newYearName": "Nochevieja and the twelve grapes",
+    "whenText": "Midnight on 31 December",
+    "month": 12,
+    "summary": "In Spanish homes and village squares, people eat twelve grapes, one for each chime of the clock at midnight. Each grape stands for a month of the coming year, and keeping up with the chimes is half the fun.",
+    "traditions": [
+      "Eating one grape for each of the twelve midnight chimes",
+      "Gathering with family for a late dinner"
+    ],
+    "food": "Twelve grapes at midnight.",
+    "funFact": "The tradition is recorded in Spain from the 1890s and spread widely in the early 1900s.",
+    "emoji": "🍇",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Twelve_Grapes",
+      "https://en.wikipedia.org/wiki/New_Year%27s_Eve"
+    ]
+  },
+  {
+    "id": "junkanoo-bahamas",
+    "country": "The Bahamas",
+    "place": "Nassau and Bahamian island communities",
+    "region": "North America",
+    "newYearName": "Junkanoo (New Year's Day parade)",
+    "whenText": "Boxing Day (26 December) and New Year's Day (1 January)",
+    "month": 1,
+    "summary": "Junkanoo is a Bahamian street parade with cowbells, drums and horns, and dazzling handmade costumes. It starts before sunrise on Boxing Day and again on New Year's Day.",
+    "traditions": [
+      "Rushing through the streets with cowbells, drums and horns",
+      "Wearing elaborate handmade costumes"
+    ],
+    "food": "Conch fritters and other Bahamian seafood.",
+    "funFact": "Parades begin in the early morning hours, before dawn.",
+    "emoji": "🥁",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Junkanoo"
+    ]
+  },
+  {
+    "id": "oshogatsu-japan-shrines",
+    "country": "Japan",
+    "place": "Local shrines and temples across Japan",
+    "region": "Asia",
+    "newYearName": "Shōgatsu (Oshōgatsu)",
+    "whenText": "1 January, with celebrations through the first days of the year",
+    "month": 1,
+    "summary": "Instead of fireworks, Japan welcomes the year quietly. Temple bells ring 108 times at midnight, and families visit a local shrine for the first prayer of the year, called hatsumōde.",
+    "traditions": [
+      "Ringing temple bells 108 times on New Year's Eve",
+      "Visiting a shrine or temple for the first prayers of the year (hatsumōde)"
+    ],
+    "food": "Osechi ryōri, a box of traditional New Year dishes.",
+    "funFact": "Children traditionally receive small gifts of money called otoshidama.",
+    "emoji": "🔔",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Sh%C5%8Dgatsu",
+      "https://en.wikipedia.org/wiki/Hatsumode"
+    ]
+  },
+  {
+    "id": "rosh-hashanah-israel",
+    "country": "Israel",
+    "place": "Jewish communities across Israel",
+    "region": "Middle East",
+    "newYearName": "Rosh Hashanah",
+    "whenText": "September or early October, following the Hebrew calendar",
+    "month": 9,
+    "summary": "Rosh Hashanah is the Jewish new year. Families attend synagogue, hear the shofar (a ram's horn) and dip apples in honey, hoping for a sweet year ahead.",
+    "traditions": [
+      "Hearing the shofar blown at synagogue",
+      "Dipping apple slices in honey for a sweet year"
+    ],
+    "food": "Apples and honey, and round challah bread.",
+    "funFact": "The date shifts each year because it follows the Hebrew calendar.",
+    "emoji": "🍎",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Rosh_Hashanah"
+    ]
+  },
+  {
+    "id": "nyepi-bali",
+    "country": "Indonesia",
+    "place": "Bali villages",
+    "region": "Asia",
+    "newYearName": "Nyepi (Balinese Day of Silence)",
+    "whenText": "March or April, following the Balinese Saka calendar",
+    "month": 3,
+    "summary": "Bali greets its new year in silence. For a day, people stay home with no work, no travel and no lights. The night before, villages parade giant ogoh-ogoh monster statues.",
+    "traditions": [
+      "A full day of silence, with no work, travel or lights",
+      "Parading ogoh-ogoh statues the evening before"
+    ],
+    "food": "Meals are simple during the day of silence.",
+    "funFact": "Even the island's airport closes for Nyepi.",
+    "emoji": "🤫",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Nyepi"
+    ]
+  },
+  {
+    "id": "chaul-chnam-thmey-cambodia",
+    "country": "Cambodia",
+    "place": "Villages across Cambodia",
+    "region": "Asia",
+    "newYearName": "Chaul Chnam Thmey",
+    "whenText": "Mid-April, over three days",
+    "month": 4,
+    "summary": "Cambodia's new year falls at the end of the harvest season. Families visit temples, offer food to monks, and play traditional games, and the celebration lasts for three days.",
+    "traditions": [
+      "Visiting pagodas to make offerings and bathe Buddha statues",
+      "Playing traditional village games"
+    ],
+    "food": "Shared family meals and offerings of food to monks.",
+    "funFact": "The name means \"Enter the New Year\" in Khmer.",
+    "emoji": "🛕",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Cambodian_New_Year"
+    ]
+  },
+  {
+    "id": "pohela-boishakh-bangladesh",
+    "country": "Bangladesh",
+    "place": "Villages and towns across Bangladesh",
+    "region": "Asia",
+    "newYearName": "Pohela Boishakh",
+    "whenText": "14 April",
+    "month": 4,
+    "summary": "Pohela Boishakh is the first day of the Bengali calendar. People wear new clothes, visit local fairs and enjoy music, with festive meals shared among family and friends.",
+    "traditions": [
+      "Wearing traditional new clothes",
+      "Visiting Boishakhi fairs with music and folk performances"
+    ],
+    "food": "Panta bhat (fermented rice) with fried fish is a popular dish.",
+    "funFact": "The Mangal Shobhajatra procession held on the day is on UNESCO's heritage list.",
+    "emoji": "🎶",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Pohela_Boishakh"
+    ]
+  }
+]
