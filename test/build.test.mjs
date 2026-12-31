@@ -80,14 +80,60 @@ test('visible words per reel (title, line, timecode) are at most 25', () => {
     assert.ok(n <= 25, `${d.id}: ${n} words`);
   }
 });
-test('scripts: scenes in sorted order, then app.js, all deferred', () => {
+test('scripts: scenes in sorted order, then app.js, then music.js, all deferred', () => {
   const srcs = [...index.matchAll(/<script src="([^"]+)" defer><\/script>/g)].map((m) => m[1]);
-  assert.equal(srcs.at(-1), 'app.js');
+  assert.deepEqual(srcs.slice(-2), ['app.js', 'music.js']);
   const dir = p('src/site/scenes/');
   const scenes = existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.js')).sort() : [];
-  assert.deepEqual(srcs.slice(0, -1), scenes.map((f) => `scenes/${f}`));
+  assert.deepEqual(srcs.slice(0, -2), scenes.map((f) => `scenes/${f}`));
   for (const s of srcs) assert.ok(existsSync(p(`dist/${s}`)), s);
   assert.equal((index.match(/<script/g) || []).length, srcs.length);
+});
+test('src/site/music.js exists and is copied to dist (fails until the music script is delivered)', () => {
+  assert.ok(existsSync(p('src/site/music.js')), 'src/site/music.js is missing');
+  assert.ok(existsSync(p('dist/music.js')), 'dist/music.js is missing');
+  assert.equal(readFileSync(p('dist/music.js'), 'utf8'), readFileSync(p('src/site/music.js'), 'utf8'));
+});
+test('every reel has the exact Play music button next to More inside .actions in .copy', () => {
+  const PLAY = '<button class="play" type="button" data-js-only hidden aria-pressed="false">Play music</button>';
+  for (const d of data) {
+    const r = reelHtml(d.id);
+    assert.equal(r.split(PLAY).length - 1, 1, `${d.id}: one exact play button`);
+    assert.equal((r.match(/class="play"/g) || []).length, 1, d.id);
+    const m = r.match(/<div class="copy">[\s\S]*?<div class="actions">\n(<button type="button" class="more"[^\n]*<\/button>)\n([^\n]*)\n<\/div>\n<\/div>/);
+    assert.ok(m, `${d.id}: .actions row inside .copy`);
+    assert.equal(m[2], PLAY, d.id);
+    assert.ok(!/<dialog[\s\S]*class="play"[\s\S]*<\/dialog>/.test(r), 'no play button in the sheet');
+    assert.match(r, new RegExp(`--on:#(000000|ffffff)">`));
+  }
+});
+test('Play music label is at most 2 words and exempt from the per-reel word count', () => {
+  assert.ok('Play music'.split(/\s+/).length <= 2);
+});
+test('footer note is outside the reels and says the music is synthesized', () => {
+  const note = 'Music is synthesized in your browser, inspired by regional scales. It is not a recording.';
+  assert.equal(index.split(note).length - 1, 1);
+  const footer = index.match(/<footer class="note"><p>([^<]*)<\/p><\/footer>/);
+  assert.ok(footer && footer[1] === note);
+  assert.ok(index.indexOf(footer[0]) > index.lastIndexOf('</section>'), 'footer after the last reel');
+  assert.ok(note.split(/\s+/).length <= 25);
+});
+test('pressed Play button: accent fill with >= 4.5:1 text (--on) for every reel', async () => {
+  const { onAccent } = await mod();
+  const lum = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255)
+    .map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
+    .reduce((n, v, i) => n + v * [0.2126, 0.7152, 0.0722][i], 0);
+  const cr = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
+  for (const d of data) {
+    const r = reelHtml(d.id);
+    const on = r.match(/--on:(#[0-9a-f]{6})/)[1];
+    assert.equal(on, onAccent(d.accent));
+    assert.ok(cr(on, d.accent) >= 4.5, `${d.id}: ${on} on ${d.accent} = ${cr(on, d.accent).toFixed(2)}`);
+  }
+  const css = readFileSync(p('dist/style.css'), 'utf8');
+  assert.match(css, /\.play\[aria-pressed='true'\][^{]*\{[^}]*background: var\(--accent\)[^}]*color: var\(--on/);
+  assert.match(css, /\.more, \.play \{[^}]*border: 3px solid[^}]*min-height: 44px[^}]*min-width: 44px/);
+  assert.match(css, /\.actions \{ display: flex/);
 });
 test('ORDER covers every id exactly once and drives reel order', async () => {
   const { ORDER, checkOrder } = await mod();

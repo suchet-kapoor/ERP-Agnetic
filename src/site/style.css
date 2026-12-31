@@ -65,8 +65,14 @@ summary { min-height: 44px; display: flex; align-items: center; cursor: pointer;
 .timecode .date { color: var(--accent); font-weight: 700; margin-right: 0.75em; }
 .reel h2 { color: var(--ink); }
 .line { font-family: var(--sans); font-size: 1.25rem; margin: 0.75rem 0 0.5rem; max-width: 36rem; }
-.more { border: 3px solid var(--ink); font-weight: 700; padding: 0 1.25rem; margin-top: 0.5rem; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; margin-top: 0.5rem; }
+.more, .play { border: 3px solid var(--ink); font-weight: 700; padding: 0 1.25rem; min-height: 44px; min-width: 44px; }
 .more:hover { background: var(--ink); color: var(--bg); }
+.play:hover { background: var(--ink); color: var(--bg); }
+/* Pressed: accent fill; text is black or white, chosen per reel by the build as --on (>= 4.5:1 on the accent) */
+.play[aria-pressed='true'], .play[aria-pressed='true']:hover { background: var(--accent); border-color: var(--accent); color: var(--on, #000); }
+.note { margin: 0; padding: 1rem 4rem 1.5rem 1.5rem; background: #06080d; color: #f3ece0; font-family: var(--mono); font-size: 0.9rem; scroll-snap-align: end; }
+.note p { margin: 0; max-width: 40rem; }
 
 /* No-JS fallback */
 .nojs-more { max-width: 40rem; margin-top: 0.5rem; }

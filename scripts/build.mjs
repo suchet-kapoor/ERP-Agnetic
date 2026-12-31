@@ -91,6 +91,17 @@ export function checkOrder(data, order = ORDER) {
   if (missing.length) throw new Error(`ORDER is missing id(s): ${missing.join(', ')}`);
 }
 
+// Text colour for the pressed Play button: black or white, whichever contrasts more with the accent.
+function lum(hex) {
+  const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+    .map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+}
+export function onAccent(accent) {
+  const l = lum(accent);
+  return (l + 0.05) / 0.05 >= 1.05 / (l + 0.05) ? '#000000' : '#ffffff';
+}
+
 function details(d) {
   return `<p class="when">${e(d.whenText)}</p>
 <p>${e(d.summary)}</p>
@@ -108,7 +119,7 @@ ${d.sources.map((s) => `<li><a href="${e(safeHref(s))}" rel="noopener noreferrer
 
 function reel(d) {
   const pal = `data-bg="${e(d.bg)}" data-accent="${e(d.accent)}" data-ink="${e(d.ink)}"`;
-  return `<section class="reel" id="${e(d.id)}" aria-labelledby="h-${e(d.id)}" ${pal} style="--bg:${e(d.bg)};--accent:${e(d.accent)};--ink:${e(d.ink)}">
+  return `<section class="reel" id="${e(d.id)}" aria-labelledby="h-${e(d.id)}" ${pal} style="--bg:${e(d.bg)};--accent:${e(d.accent)};--ink:${e(d.ink)};--on:${onAccent(d.accent)}">
 <canvas class="scene" aria-hidden="true" ${pal}></canvas>
 <div class="copy">
 <p class="timecode"><span class="date">${e(d.dateShort)}</span> <span class="place">${e(d.place)}</span></p>
@@ -118,7 +129,10 @@ function reel(d) {
 <summary>More</summary>
 ${details(d)}
 </details>
+<div class="actions">
 <button type="button" class="more" data-js-only hidden aria-expanded="false" aria-haspopup="dialog" aria-controls="sheet-${e(d.id)}" aria-label="More about ${e(d.newYearName)}">More</button>
+<button class="play" type="button" data-js-only hidden aria-pressed="false">Play music</button>
+</div>
 </div>
 <dialog class="sheet" id="sheet-${e(d.id)}" aria-labelledby="s-${e(d.id)}">
 <h3 id="s-${e(d.id)}" class="sheet-title">${e(d.place)}, ${e(d.country)}</h3>
@@ -153,6 +167,7 @@ ${chapters}
 <main id="main">
 ${data.map(reel).join('\n')}
 </main>
+<footer class="note"><p>Music is synthesized in your browser, inspired by regional scales. It is not a recording.</p></footer>
 ${scripts.map((f) => `<script src="${e(f)}" defer></script>\n`).join('')}</body>
 </html>
 `;
@@ -171,9 +186,11 @@ export function build(dataPath = resolve(root, 'src/data/celebrations.json'), ou
 
   rmSync(outDir, { recursive: true, force: true });
   mkdirSync(outDir, { recursive: true });
-  const scripts = [...scenes.map((f) => `scenes/${f}`), 'app.js'];
+  // music.js is optional while it is being written; test/build.test.mjs requires it.
+  const hasMusic = existsSync(resolve(site, 'music.js'));
+  const scripts = [...scenes.map((f) => `scenes/${f}`), 'app.js', ...(hasMusic ? ['music.js'] : [])];
   writeFileSync(resolve(outDir, 'index.html'), page(data, scripts));
-  for (const f of ['style.css', 'app.js']) copyFileSync(resolve(site, f), resolve(outDir, f));
+  for (const f of ['style.css', 'app.js', ...(hasMusic ? ['music.js'] : [])]) copyFileSync(resolve(site, f), resolve(outDir, f));
   if (scenes.length) mkdirSync(resolve(outDir, 'scenes'), { recursive: true });
   for (const f of scenes) copyFileSync(resolve(scenesDir, f), resolve(outDir, 'scenes', f));
   console.log(`Built ${data.length} reels and ${scenes.length} scene files into ${outDir}`);

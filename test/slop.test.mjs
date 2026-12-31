@@ -255,27 +255,58 @@ test('slop 11: no backdrop-filter, no 3+ layer box-shadow, no pill radius on car
   assert.deepEqual(uniq(bad), []);
 });
 
-// ---- 12 budget ----
-test('slop 12: dist <= 150KB, no audio/video/image files, no <audio>/<video>/<img>/AudioContext', (t) => {
+// ---- 12 budget and audio ----
+// AudioContext is allowed only in music.js (src/site and its dist copy), constructed inside a function, with a click listener.
+const MEDIA_FILE = /\.(png|jpe?g|gif|webp|avif|svg|ico|bmp|mp3|wav|ogg|m4a|aac|flac|mp4|webm|mov|m4v)$/i;
+const AUDIO_API = /AudioContext/; // also matches webkitAudioContext
+const isMusicJs = (f) => /(^|[\\/])music\.js$/.test(f) && !/scenes[\\/]/.test(f);
+function musicChecks(label, s) {
+  const bad = [];
+  const code = stripComments(s);
+  if (!/addEventListener\(\s*['"`]click['"`]/.test(code)) bad.push(`${label}: no 'click' listener`);
+  for (const m of code.matchAll(/new\s+(?:\(\s*window\.(?:webkit)?AudioContext|(?:window\.)?(?:webkit)?AudioContext|\w*Ctor\b)/g))
+    if (!/function/.test(code.slice(Math.max(0, m.index - 400), m.index))) bad.push(`${label}: "${m[0]}" at offset ${m.index} is not inside a function (no 'function' within 400 chars before)`);
+  return bad;
+}
+test('slop 12: dist <= 200KB, no audio/video/image files, no <audio>/<video>/<img>, no autoplay, no new Audio(', (t) => {
   if (!needDist(t)) return;
   const files = distFiles();
   const total = files.reduce((n, f) => n + statSync(f).size, 0);
   const bad = [];
-  if (total > 150 * 1024) bad.push(`dist is ${(total / 1024).toFixed(1)}KB (>150KB)`);
+  if (total > 200 * 1024) bad.push(`dist is ${(total / 1024).toFixed(1)}KB (>200KB)`);
   for (const f of files) {
-    if (/\.(png|jpe?g|gif|webp|avif|svg|ico|bmp|mp3|wav|ogg|m4a|aac|flac|mp4|webm|mov|m4v)$/i.test(f)) bad.push(`media file ${relative(out, f)}`);
+    if (MEDIA_FILE.test(f)) bad.push(`media file ${relative(out, f)}`);
     if (/\.(html|js|css)$/.test(f)) {
       const s = read(f);
       if (/<(audio|video|img|picture)[\s>]/i.test(s)) bad.push(`${relative(out, f)}: audio/video/img element`);
-      if (/AudioContext|webkitAudioContext|new Audio\(/.test(s)) bad.push(`${relative(out, f)}: audio API`);
+      if (/new\s+Audio\s*\(/.test(s)) bad.push(`${relative(out, f)}: new Audio(`);
+      if (/\bautoplay\b/i.test(s)) bad.push(`${relative(out, f)}: autoplay`);
     }
   }
   assert.deepEqual(bad, []);
 });
-test('slop 12: no media files and no AudioContext in src', () => {
-  const media = srcAll().filter((f) => /\.(png|jpe?g|gif|webp|avif|svg|ico|bmp|mp3|wav|ogg|m4a|aac|flac|mp4|webm|mov|m4v)$/i.test(f)).map((f) => `media file ${rel(f)}`);
-  const bad = media.concat(textFiles(srcAll()).filter((f) => /AudioContext|new Audio\(|<(audio|video|img)[\s>]/i.test(read(f))).map(rel));
+test('slop 12: no media files, <audio>/<video>/<img>, new Audio( or autoplay in src', () => {
+  const media = srcAll().filter((f) => MEDIA_FILE.test(f)).map((f) => `media file ${rel(f)}`);
+  const bad = media.concat(textFiles(srcAll()).filter((f) => /new\s+Audio\s*\(|\bautoplay\b|<(audio|video|img|picture)[\s>]/i.test(read(f))).map(rel));
   assert.deepEqual(bad, []);
+});
+test('slop 12: AudioContext/webkitAudioContext appears only in music.js (src and dist), inside a function, with a click listener', (t) => {
+  const bad = [];
+  const check = (label, f) => {
+    const s = read(f);
+    if (!AUDIO_API.test(s)) return;
+    if (!isMusicJs(f)) bad.push(`${label}: AudioContext outside music.js`);
+    else bad.push(...musicChecks(label, s));
+  };
+  for (const f of srcAll()) if (/\.(js|mjs|html|css|json)$/.test(f)) check(rel(f), f);
+  if (distCssAvailable()) for (const f of distFiles()) if (/\.(js|html|css)$/.test(f)) check('dist/' + relative(out, f), f);
+  else if (buildErr) t.diagnostic('dist not built; only src scanned');
+  assert.deepEqual(uniq(bad), []);
+});
+test('slop 12: music check itself rejects top-level construction and a missing click listener', () => {
+  assert.ok(musicChecks('x', "const c = new AudioContext();\nel.addEventListener('click', f);").length > 0);
+  assert.ok(musicChecks('x', "function go(){ return new (window.AudioContext || window.webkitAudioContext)(); }\nel.addEventListener('click', go);").length === 0);
+  assert.ok(musicChecks('x', 'function go(){ return new AudioContext(); }').length > 0);
 });
 
 // ---- 13 accents ----
@@ -295,4 +326,39 @@ test('slop 13: accents pairwise distinct; adjacent reels differ by >= 25deg of h
     }
   });
   assert.deepEqual(bad, []);
+});
+
+// ---- 15 music never starts by itself ----
+// grep-level checks on music.js: starting audio needs a user gesture (click) or the ny:activate handler guarded by an on-state.
+const musicFiles = () => [P('src/site/music.js'), ...(distCssAvailable() ? [join(out, 'music.js')] : [])].filter((f) => existsSync(f));
+const START = /\.(?:play|resume)\s*\(/g;
+test('slop 15: no .play()/.resume() calls outside music.js, none in scenes or app.js', () => {
+  const bad = [];
+  for (const f of byExt(srcAll(), '.js')) if (!isMusicJs(f) && /\.(?:play|resume)\s*\(/.test(stripComments(read(f)))) bad.push(`${rel(f)}: .play()/.resume() outside music.js`);
+  assert.deepEqual(bad, []);
+});
+test('slop 15: music.js starts audio only from click handlers or a guarded ny:activate handler', () => {
+  const bad = [];
+  for (const f of musicFiles()) {
+    const label = f.startsWith(out) ? 'dist/music.js' : rel(f);
+    const code = stripComments(read(f));
+    if (!/addEventListener\(\s*['"`]click['"`]/.test(code)) bad.push(`${label}: no click listener`);
+    // no automatic triggers
+    for (const m of code.matchAll(/['"`](?:load|pageshow|focus|scroll)['"`]|window\.onload|IntersectionObserver|autoplay/g)) bad.push(`${label}: automatic trigger "${m[0]}"`);
+    // every start call must sit inside a function (never straight-line top-level code)
+    for (const m of code.matchAll(START)) if (!/function|=>/.test(code.slice(Math.max(0, m.index - 400), m.index))) bad.push(`${label}: "${m[0]}" at offset ${m.index} not inside a function`);
+    // a ny:activate handler may only touch audio if guarded by the on-state (aria-pressed or a playing flag) within 500 chars
+    for (const m of code.matchAll(/ny:activate/g)) {
+      const body = code.slice(m.index, m.index + 500);
+      if (!/aria-pressed|\bplaying\b|\bisOn\b|\bon\b\s*(?:&&|\)|\?)/.test(body)) bad.push(`${label}: ny:activate handler at offset ${m.index} has no on-state guard (aria-pressed / playing / isOn) within 500 chars`);
+    }
+  }
+  assert.deepEqual(bad, []);
+});
+test('slop 15: the Play button ships paused and hidden until JS, and no element autoplays', (t) => {
+  if (!needDist(t)) return;
+  const tree = parseHtml(read(join(out, 'index.html')));
+  const plays = [...walk(tree)].filter((n) => isEl(n) && classes(n).includes('play'));
+  assert.equal(plays.length, data.length);
+  for (const b of plays) { assert.equal(b.attrs['aria-pressed'], 'false'); assert.ok(b.attrs.hidden !== undefined && b.attrs['data-js-only'] !== undefined); assert.ok(words(textOf(b)).length <= 2); }
 });

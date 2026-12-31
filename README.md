@@ -4,8 +4,14 @@ A single scrolling page of 16 full-screen looping canvas scenes, one per New Yea
 celebration in a small or lesser-known place, including new years that don't fall
 on 1 January (Nowruz, Tsagaan Sar, Enkutatash, Willkakuti, Nyepi and more).
 Scroll or use PgUp/PgDn, poke each scene with the pointer or the arrow keys,
-and open "More" for the facts and sources. No images, audio, video, emoji,
+and open "More" for the facts and sources. No images, audio files, video, emoji,
 external requests or runtime dependencies.
+
+## Music
+Each reel has a "Play music" button. The music is synthesized in your browser with the Web Audio
+API (`src/site/music.js`), inspired by regional scales. It is not a recording and there are no
+audio files. Nothing plays until you press the button; press it again to stop. Without JavaScript
+the button is hidden.
 
 - Design: `docs/DESIGN.md`, scene recipes: `docs/SCENES.md`, anti-slop rules: `docs/SLOP.md`
 - Data: `src/data/celebrations.json` (every entry cites sources)
