@@ -254,8 +254,9 @@
     if (tgt && tgt.closest && tgt.closest('dialog')) return; // the credits dialog handles its own keys
     var tag = tgt && tgt.tagName;
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-    if (k === 'PageDown') { go(cur + 1); e.preventDefault(); }
-    else if (k === 'PageUp') { go(cur - 1); e.preventDefault(); }
+    var base = active ? cur : ((win.pageYOffset || 0) < 8 ? -1 : cur);
+    if (k === 'PageDown') { go(base + 1); e.preventDefault(); }
+    else if (k === 'PageUp') { if (base >= 0) go(base - 1); e.preventDefault(); }
     else if (k === 'Home') { go(0); e.preventDefault(); }
     else if (k === 'End') { go(reels.length - 1); e.preventDefault(); }
     else if (s && !s.dead) {
