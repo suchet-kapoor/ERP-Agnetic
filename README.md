@@ -27,4 +27,4 @@ npm run hooks    # once per clone: enables .githooks/pre-commit, which runs npm 
 `test/slop.test.mjs` checks every rule in `docs/SLOP.md`; `test/scenes.test.mjs` runs each
 scene against a recording mock canvas (determinism, call budget, no text, reacts to input).
 
-Deployed to GitHub Pages by `.github/workflows/pages.yml` on every push to `main` (tests run first). All links are relative, so the same `dist/` also works on Vercel (output directory `dist`, build command `npm run build`).
+Pages must use **Settings > Pages > Source: GitHub Actions** (not "Deploy from a branch", which renders this README with Jekyll). Deployed by `.github/workflows/pages.yml` on every push to `main` (tests run first). All links are relative, so the same `dist/` also works on Vercel (output directory `dist`, build command `npm run build`).

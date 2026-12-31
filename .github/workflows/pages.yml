@@ -13,6 +13,8 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -29,3 +31,20 @@ jobs:
           path: dist
       - id: deployment
         uses: actions/deploy-pages@v4
+  verify:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Live site must be the built app, not the README
+        env:
+          URL: ${{ needs.deploy.outputs.page_url }}
+        run: |
+          for i in 1 2 3 4 5 6; do
+            if curl -fsS "$URL?cb=$RANDOM$i" | grep -q '<title>Sixteen new years</title>' \
+               && curl -fsS -o /dev/null "${URL}app.js" && curl -fsS -o /dev/null "${URL}style.css"; then
+              echo "Live site OK: $URL"; exit 0
+            fi
+            echo "Attempt $i: not the built site yet, waiting"; sleep 15
+          done
+          echo "::error::$URL is not serving dist/. In Settings > Pages, set Source to GitHub Actions."
+          exit 1
