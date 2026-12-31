@@ -1,12 +1,8 @@
-import { readFileSync, writeFileSync, mkdirSync, copyFileSync, rmSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync, rmSync, readdirSync, existsSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, resolve } from 'node:path';
-import { createRequire } from 'node:module';
-
-const { fold } = createRequire(import.meta.url)('../src/site/filter.js');
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 
 export function escapeHtml(value) {
   return String(value)
@@ -18,9 +14,34 @@ export function escapeHtml(value) {
 }
 const e = escapeHtml;
 
+// Display order: a storyline across the year, not data order.
+// Starts at the first dawn (Kiribati, NZ), alternates dark/warm/cool scenes,
+// puts the light scene (Dhaka) mid-way and never puts similar accent hues next to each other.
+export const ORDER = [
+  'kiritimati-first-new-year-kiribati',
+  'gisborne-first-sunrise-new-zealand',
+  'enkutatash-entoto-raguel-ethiopia',
+  'newroz-palangan-iran',
+  'sardine-drop-eastport-maine',
+  'junkanoo-bahamas',
+  'burning-of-the-clavie-burghead-scotland',
+  'willkakuti-tiwanaku-bolivia',
+  'pohela-boishakh-ramna-batamul-dhaka-bangladesh',
+  'tsagaan-sar-mongolia',
+  'bisket-jatra-bhaktapur-nepal',
+  'ano-viejo-sangolqui-ecuador',
+  'namahage-oga-japan',
+  'ogoh-ogoh-kesiman-denpasar-bali',
+  'songkran-luang-prabang-laos',
+  'stonehaven-fireballs-scotland',
+];
+
 const REGIONS = ['Africa', 'Asia', 'Europe', 'North America', 'South America', 'Oceania', 'Middle East'];
 const ID_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+const HEX_RE = /^#[0-9a-fA-F]{6}$/;
+const EMOJI_RE = /\p{Extended_Pictographic}/u;
 const nonEmpty = (v) => typeof v === 'string' && v.trim().length > 0;
+const words = (s) => String(s).trim().split(/\s+/).filter(Boolean).length;
 
 // Only plain https URLs are allowed as source links (blocks javascript:, data:, http:).
 export function safeHref(url) {
@@ -39,8 +60,13 @@ export function validate(data) {
     if (!nonEmpty(d.id) || !ID_RE.test(d.id)) fail('id must be kebab-case (a-z, 0-9, hyphens)');
     if (ids.has(d.id)) fail('duplicate id');
     ids.add(d.id);
-    for (const k of ['country', 'place', 'newYearName', 'whenText', 'summary', 'funFact', 'emoji'])
+    if ('emoji' in d) fail('"emoji" is no longer allowed, remove it');
+    for (const k of ['country', 'place', 'newYearName', 'whenText', 'summary', 'funFact', 'line', 'dateShort'])
       if (!nonEmpty(d[k])) fail(`missing or empty "${k}"`);
+    if (words(d.line) > 12) fail(`"line" must be at most 12 words (has ${words(d.line)})`);
+    if (d.dateShort.length > 12) fail('"dateShort" must be at most 12 characters');
+    for (const k of ['bg', 'accent', 'ink'])
+      if (typeof d[k] !== 'string' || !HEX_RE.test(d[k])) fail(`"${k}" must be a hex colour like #0a0b0c`);
     if (d.food !== undefined && !nonEmpty(d.food)) fail('food, when present, must be non-empty');
     if (!REGIONS.includes(d.region)) fail(`region must be one of: ${REGIONS.join(', ')}`);
     if (!Number.isInteger(d.month) || d.month < 1 || d.month > 12) fail('month must be an integer 1-12');
@@ -48,125 +74,109 @@ export function validate(data) {
       fail('traditions must be an array of at least 2 non-empty strings');
     if (!Array.isArray(d.sources) || d.sources.length < 1) fail('sources must be a non-empty array');
     for (const s of d.sources) if (!safeHref(s)) fail(`source is not a valid https:// URL: ${JSON.stringify(s)}`);
+    for (const [k, v] of Object.entries(d))
+      if (EMOJI_RE.test(JSON.stringify(v))) fail(`"${k}" contains an emoji`);
   });
 }
 
-const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+export function checkOrder(data, order = ORDER) {
+  const ids = new Set(data.map((d) => d.id));
+  const seen = new Set();
+  for (const id of order) {
+    if (seen.has(id)) throw new Error(`ORDER lists "${id}" twice`);
+    seen.add(id);
+    if (!ids.has(id)) throw new Error(`ORDER lists unknown id "${id}"`);
+  }
+  const missing = [...ids].filter((id) => !seen.has(id));
+  if (missing.length) throw new Error(`ORDER is missing id(s): ${missing.join(', ')}`);
+}
 
-function layout({ title, description, css, js, body, bodyClass = '' }) {
+function details(d) {
+  return `<p class="when">${e(d.whenText)}</p>
+<p>${e(d.summary)}</p>
+<h3>Traditions</h3>
+<ul>
+${d.traditions.map((t) => `<li>${e(t)}</li>`).join('\n')}
+</ul>
+${d.food ? `<h3>Food</h3>\n<p>${e(d.food)}</p>\n` : ''}<h3>Fun fact</h3>
+<p>${e(d.funFact)}</p>
+<h3>Sources</h3>
+<ul>
+${d.sources.map((s) => `<li><a href="${e(safeHref(s))}" rel="noopener noreferrer" target="_blank">${e(s)}</a></li>`).join('\n')}
+</ul>`;
+}
+
+function reel(d) {
+  const pal = `data-bg="${e(d.bg)}" data-accent="${e(d.accent)}" data-ink="${e(d.ink)}"`;
+  return `<section class="reel" id="${e(d.id)}" aria-labelledby="h-${e(d.id)}" ${pal} style="--bg:${e(d.bg)};--accent:${e(d.accent)};--ink:${e(d.ink)}">
+<canvas class="scene" aria-hidden="true" ${pal}></canvas>
+<div class="copy">
+<p class="timecode"><span class="date">${e(d.dateShort)}</span> <span class="place">${e(d.place)}</span></p>
+<h2 id="h-${e(d.id)}">${e(d.newYearName.replace(/\s*\([^)]*\)/g, '').trim() || d.newYearName)}</h2>
+<p class="line">${e(d.line)}</p>
+<details class="nojs-more">
+<summary>More</summary>
+${details(d)}
+</details>
+<button type="button" class="more" data-js-only hidden aria-expanded="false" aria-haspopup="dialog" aria-controls="sheet-${e(d.id)}" aria-label="More about ${e(d.newYearName)}">More</button>
+</div>
+<dialog class="sheet" id="sheet-${e(d.id)}" aria-labelledby="s-${e(d.id)}">
+<h3 id="s-${e(d.id)}" class="sheet-title">${e(d.place)}, ${e(d.country)}</h3>
+${details(d)}
+<button type="button" class="close">Close</button>
+</dialog>
+</section>`;
+}
+
+function page(data, scripts) {
+  const chapters = data.map((d) =>
+    `<button type="button" data-js-only hidden data-target="${e(d.id)}" aria-label="${e(d.place)}"><span class="dot" aria-hidden="true" style="--dot:${e(d.accent)}"></span></button>`).join('\n');
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${e(title)}</title>
-<meta name="description" content="${e(description)}">
-<link rel="stylesheet" href="${css}">
+<title>Sixteen new years</title>
+<meta name="description" content="Sixteen small places and how they begin a new year, one full-screen scene each.">
+<meta name="color-scheme" content="dark light">
+<link rel="stylesheet" href="style.css">
 </head>
-<body class="${bodyClass}">
-<a class="skip-link" href="#main">Skip to main content</a>
-${body}
-<footer class="site-footer">
-<p>Details here are short summaries, not complete guides. Sources for each celebration are linked on its page.</p>
-</footer>
-${js.map((f) => `<script src="${f}" defer></script>\n`).join('')}</body>
+<body>
+<a class="skip-link" href="#main">Skip to the first place</a>
+<header class="cold" id="top">
+<h1>Sixteen new years</h1>
+<p class="hint">Scroll down. Touch each scene.</p>
+</header>
+<nav class="chapters" aria-label="Places">
+${chapters}
+</nav>
+<main id="main">
+${data.map(reel).join('\n')}
+</main>
+${scripts.map((f) => `<script src="${e(f)}" defer></script>\n`).join('')}</body>
 </html>
 `;
 }
 
-function card(d) {
-  const search = fold([d.place, d.country, d.newYearName, d.region, d.summary, d.food || '', ...d.traditions].join(' '));
-  return `<li class="card region-${e(slug(d.region))}" data-region="${e(d.region)}" data-month="${e(d.month)}" data-search="${e(search)}">
-<a class="card-link" href="c/${e(d.id)}.html">
-<span class="card-emoji" aria-hidden="true">${e(d.emoji)}</span>
-<span class="card-region">${e(d.region)}</span>
-<h2 class="card-title">${e(d.place)}, ${e(d.country)}</h2>
-<span class="card-name">${e(d.newYearName)}</span>
-<span class="card-when">${e(d.whenText)}</span>
-<span class="card-summary">${e(d.summary)}</span>
-</a>
-</li>`;
-}
-
-function indexPage(data) {
-  const regions = [...new Set(data.map((d) => d.region))].sort();
-  const months = [...new Set(data.map((d) => d.month))].sort((a, b) => a - b);
-  const body = `<header class="site-header">
-<div class="sparkles" aria-hidden="true"><span>✨</span><span>🎉</span><span>✨</span><span>🎊</span><span>✨</span></div>
-<h1>New Year Around the World</h1>
-<p class="tagline">Small places, big welcomes: how people greet a new year far from the famous fireworks.</p>
-</header>
-<main id="main">
-<form class="filters" id="filters" role="search" aria-label="Filter celebrations" hidden>
-<div class="field"><label for="search">Search</label>
-<input type="search" id="search" name="search" placeholder="Try a place, food or tradition" autocomplete="off"></div>
-<div class="field"><label for="region">Region</label>
-<select id="region" name="region"><option value="">All regions</option>
-${regions.map((r) => `<option value="${e(r)}">${e(r)}</option>`).join('\n')}
-</select></div>
-<div class="field"><label for="month">Month</label>
-<select id="month" name="month"><option value="">All months</option>
-${months.map((m) => `<option value="${m}">${e(MONTHS[m - 1])}</option>`).join('\n')}
-</select></div>
-</form>
-<p id="result-count" class="result-count" role="status" aria-live="polite">Showing all ${data.length} celebrations</p>
-<p id="no-results" class="no-results" hidden>No celebrations match. Try clearing a filter or a different word.</p>
-<ul class="grid" id="grid">
-${data.map(card).join('\n')}
-</ul>
-</main>`;
-  return layout({
-    title: 'New Year Around the World',
-    description: 'How New Year is celebrated in lesser-known places around the world.',
-    css: 'style.css', js: ['filter.js', 'app.js'], body,
-  });
-}
-
-function detailPage(d, prev, next) {
-  const body = `<header class="site-header site-header--small">
-<p class="detail-emoji" aria-hidden="true">${e(d.emoji)}</p>
-<p class="card-region">${e(d.region)}</p>
-<h1>${e(d.place)}, ${e(d.country)}</h1>
-<p class="tagline">${e(d.newYearName)}</p>
-</header>
-<main id="main" class="detail region-${e(slug(d.region))}">
-<p><a class="back-link" href="../index.html">← All celebrations</a></p>
-<p class="when"><strong>When:</strong> ${e(d.whenText)}</p>
-<p class="summary">${e(d.summary)}</p>
-<h2>Traditions</h2>
-<ul>
-${d.traditions.map((t) => `<li>${e(t)}</li>`).join('\n')}
-</ul>
-${d.food ? `<h2>Food</h2>\n<p>${e(d.food)}</p>\n` : ''}<h2>Fun fact</h2>
-<p>${e(d.funFact)}</p>
-<h2>Sources</h2>
-<ul class="sources">
-${d.sources.map((s) => `<li><a href="${e(safeHref(s))}" rel="noopener noreferrer" target="_blank">${e(s)}</a></li>`).join('\n')}
-</ul>
-<nav class="pager" aria-label="More celebrations">
-${prev ? `<a class="prev" href="${e(prev.id)}.html" rel="prev">← ${e(prev.place)}</a>` : '<span></span>'}
-${next ? `<a class="next" href="${e(next.id)}.html" rel="next">${e(next.place)} →</a>` : '<span></span>'}
-</nav>
-</main>`;
-  return layout({
-    title: `${d.place}, ${d.country}: ${d.newYearName}`,
-    description: d.summary,
-    css: '../style.css', js: [], body,
-  });
-}
-
 export function build(dataPath = resolve(root, 'src/data/celebrations.json'), outDir = resolve(root, 'dist')) {
-  const data = JSON.parse(readFileSync(dataPath, 'utf8'));
-  validate(data);
-  const dist = outDir;
-  rmSync(dist, { recursive: true, force: true });
-  mkdirSync(resolve(dist, 'c'), { recursive: true });
-  writeFileSync(resolve(dist, 'index.html'), indexPage(data));
-  data.forEach((d, i) => {
-    writeFileSync(resolve(dist, 'c', `${d.id}.html`), detailPage(d, data[i - 1], data[i + 1]));
-  });
-  for (const f of ['style.css', 'filter.js', 'app.js']) copyFileSync(resolve(root, 'src/site', f), resolve(dist, f));
-  console.log(`Built ${data.length} celebrations into dist/`);
+  const raw = JSON.parse(readFileSync(dataPath, 'utf8'));
+  validate(raw);
+  checkOrder(raw);
+  const byId = new Map(raw.map((d) => [d.id, d]));
+  const data = ORDER.map((id) => byId.get(id));
+
+  const site = resolve(root, 'src/site');
+  const scenesDir = resolve(site, 'scenes');
+  const scenes = existsSync(scenesDir) ? readdirSync(scenesDir).filter((f) => f.endsWith('.js')).sort() : [];
+
+  rmSync(outDir, { recursive: true, force: true });
+  mkdirSync(outDir, { recursive: true });
+  const scripts = [...scenes.map((f) => `scenes/${f}`), 'app.js'];
+  writeFileSync(resolve(outDir, 'index.html'), page(data, scripts));
+  for (const f of ['style.css', 'app.js']) copyFileSync(resolve(site, f), resolve(outDir, f));
+  if (scenes.length) mkdirSync(resolve(outDir, 'scenes'), { recursive: true });
+  for (const f of scenes) copyFileSync(resolve(scenesDir, f), resolve(outDir, 'scenes', f));
+  console.log(`Built ${data.length} reels and ${scenes.length} scene files into ${outDir}`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) build();
