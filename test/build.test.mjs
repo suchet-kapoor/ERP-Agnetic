@@ -191,3 +191,8 @@ test('build() rejects an invalid data file and an incomplete data set', async ()
   writeFileSync(`${dir}/extra.json`, JSON.stringify([...data, { ...data[0], id: 'extra-one' }]));
   assert.throws(() => build(`${dir}/extra.json`, `${dir}/out`), /ORDER is missing id\(s\): extra-one/);
 });
+
+test('page declares an inline icon so browsers do not request /favicon.ico', () => {
+  const html = readFileSync(p('dist/index.html'), 'utf8');
+  assert.match(html, /<link rel="icon" href="data:image\/svg\+xml,/);
+});
