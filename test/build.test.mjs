@@ -42,3 +42,27 @@ test('data is HTML-escaped', async () => {
   const { escapeHtml } = await import(new URL('scripts/build.mjs', root));
   assert.equal(escapeHtml('<b a="x">&\'</b>'), '&lt;b a=&quot;x&quot;&gt;&amp;&#39;&lt;/b&gt;');
 });
+test('filter form is hidden in HTML and scripts load filter.js before app.js', () => {
+  assert.match(index, /<form[^>]*id="filters"[^>]*\shidden/);
+  assert.ok(existsSync(p('dist/filter.js')));
+  assert.ok(index.indexOf('src="filter.js"') !== -1 && index.indexOf('src="filter.js"') < index.indexOf('src="app.js"'));
+});
+test('build fails with a clear error on invalid data', async () => {
+  const { validate, safeHref } = await import(new URL('scripts/build.mjs', root));
+  const good = data[0];
+  assert.doesNotThrow(() => validate([good]));
+  assert.throws(() => validate([{ ...good, id: '../evil' }]), /id must be kebab-case/);
+  assert.throws(() => validate([{ ...good, sources: ['javascript:alert(1)'] }]), /https:\/\//);
+  assert.throws(() => validate([{ ...good, sources: ['http://example.com'] }]), /https:\/\//);
+  assert.throws(() => validate([{ ...good, summary: '' }]), /"summary"/);
+  assert.throws(() => validate([good, good]), /duplicate id/);
+  assert.equal(safeHref('javascript:alert(1)'), null);
+});
+test('build() rejects an invalid data file', async () => {
+  const { mkdtempSync, writeFileSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const { build } = await import(new URL('scripts/build.mjs', root));
+  const dir = mkdtempSync(`${tmpdir()}/nyaw-`);
+  writeFileSync(`${dir}/bad.json`, JSON.stringify([{ ...data[0], sources: ['javascript:alert(1)'] }]));
+  assert.throws(() => build(`${dir}/bad.json`, `${dir}/out`), /Invalid entry 0/);
+});

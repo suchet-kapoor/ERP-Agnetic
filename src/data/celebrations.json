@@ -10,14 +10,34 @@
     "summary": "In the small harbour town of Stonehaven, locals swing blazing balls of wire and rags on long chains as they march down the High Street at midnight. It is said to ward off bad spirits.",
     "traditions": [
       "Locals make fireballs from chicken wire filled with dry, flammable material",
-      "Swingers march along the High Street from the Mercat Cross to the Cannon and back"
+      "Swingers walk down the High Street swinging their fireballs on chains"
     ],
     "food": "Black bun and shortbread are classic Scottish Hogmanay treats.",
-    "funFact": "The fireballs are lit as the Old Town House bell marks the new year.",
+    "funFact": "In 2003-04 high winds cancelled most Hogmanay events in Scotland, but the Stonehaven fireballs went ahead, with 42 swingers and about 6,000 watchers.",
     "emoji": "🔥",
     "sources": [
       "https://en.wikipedia.org/wiki/Hogmanay",
-      "https://en.wikipedia.org/wiki/Stonehaven"
+      "https://en.wikipedia.org/wiki/Stonehaven",
+      "https://www.stonehavenfireballs.co.uk/"
+    ]
+  },
+  {
+    "id": "burning-of-the-clavie-burghead-scotland",
+    "country": "Scotland",
+    "place": "Burghead, Moray",
+    "region": "Europe",
+    "newYearName": "Burning of the Clavie",
+    "whenText": "11 January, the old New Year's Eve",
+    "month": 1,
+    "summary": "In the fishing village of Burghead, a barrel of burning tar called the Clavie is carried round the old part of town on \"old\" New Year's Eve. Scotland moved to the Gregorian calendar in 1752, and the village kept the old date.",
+    "traditions": [
+      "A crew of about 15 men, traditionally fishermen, take turns carrying the burning Clavie on a set route round the old town",
+      "The crew hands out smouldering embers to certain households"
+    ],
+    "funFact": "The church courts rebuked the village's young men for the custom in 1689, yet it survived.",
+    "emoji": "🔥",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Burghead"
     ]
   },
   {
@@ -104,26 +124,6 @@
     ]
   },
   {
-    "id": "tet-northern-vietnam-villages",
-    "country": "Vietnam",
-    "place": "Villages of northern Vietnam",
-    "region": "Asia",
-    "newYearName": "Tết Nguyên Đán",
-    "whenText": "Late January or February, following the lunar calendar",
-    "month": 2,
-    "summary": "Tết is Vietnam's biggest holiday. Families clean their homes, honour ancestors, and gather for special foods. Village life slows down as people visit relatives and give children lucky money.",
-    "traditions": [
-      "Honouring ancestors with offerings on the family altar",
-      "Giving children red envelopes with lucky money"
-    ],
-    "food": "Bánh chưng, a square sticky rice cake, is a classic northern Tết dish.",
-    "funFact": "Tết is short for Tết Nguyên Đán, which roughly means \"first morning festival\".",
-    "emoji": "🌸",
-    "sources": [
-      "https://en.wikipedia.org/wiki/T%E1%BA%BFt"
-    ]
-  },
-  {
     "id": "ano-viejo-ecuador",
     "country": "Ecuador",
     "place": "Towns and neighbourhoods across Ecuador",
@@ -140,27 +140,7 @@
     "funFact": "The effigies often depict politicians or pop-culture figures.",
     "emoji": "🔥",
     "sources": [
-      "https://en.wikipedia.org/wiki/New_Year%27s_Eve"
-    ]
-  },
-  {
-    "id": "twelve-grapes-spain",
-    "country": "Spain",
-    "place": "Towns and villages across Spain",
-    "region": "Europe",
-    "newYearName": "Nochevieja and the twelve grapes",
-    "whenText": "Midnight on 31 December",
-    "month": 12,
-    "summary": "In Spanish homes and village squares, people eat twelve grapes, one for each chime of the clock at midnight. Each grape stands for a month of the coming year, and keeping up with the chimes is half the fun.",
-    "traditions": [
-      "Eating one grape for each of the twelve midnight chimes",
-      "Gathering with family for a late dinner"
-    ],
-    "food": "Twelve grapes at midnight.",
-    "funFact": "The tradition is recorded in Spain from the 1890s and spread widely in the early 1900s.",
-    "emoji": "🍇",
-    "sources": [
-      "https://en.wikipedia.org/wiki/Twelve_Grapes",
+      "https://es.wikipedia.org/wiki/A%C3%B1o_viejo",
       "https://en.wikipedia.org/wiki/New_Year%27s_Eve"
     ]
   },
@@ -178,7 +158,7 @@
       "Wearing elaborate handmade costumes"
     ],
     "food": "Conch fritters and other Bahamian seafood.",
-    "funFact": "Parades begin in the early morning hours, before dawn.",
+    "funFact": "Junkanoo began in the era of slavery and is also practised in Jamaica and Belize.",
     "emoji": "🥁",
     "sources": [
       "https://en.wikipedia.org/wiki/Junkanoo"
@@ -192,9 +172,9 @@
     "newYearName": "Shōgatsu (Oshōgatsu)",
     "whenText": "1 January, with celebrations through the first days of the year",
     "month": 1,
-    "summary": "Instead of fireworks, Japan welcomes the year quietly. Temple bells ring 108 times at midnight, and families visit a local shrine for the first prayer of the year, called hatsumōde.",
+    "summary": "Japan welcomes the year quietly. Temple bells ring 108 times, spread across the old and new year, and families visit a local shrine for the first prayer of the year, called hatsumōde.",
     "traditions": [
-      "Ringing temple bells 108 times on New Year's Eve",
+      "Ringing temple bells 108 times, spread across the old year and the new",
       "Visiting a shrine or temple for the first prayers of the year (hatsumōde)"
     ],
     "food": "Osechi ryōri, a box of traditional New Year dishes.",
@@ -203,26 +183,6 @@
     "sources": [
       "https://en.wikipedia.org/wiki/Sh%C5%8Dgatsu",
       "https://en.wikipedia.org/wiki/Hatsumode"
-    ]
-  },
-  {
-    "id": "rosh-hashanah-israel",
-    "country": "Israel",
-    "place": "Jewish communities across Israel",
-    "region": "Middle East",
-    "newYearName": "Rosh Hashanah",
-    "whenText": "September or early October, following the Hebrew calendar",
-    "month": 9,
-    "summary": "Rosh Hashanah is the Jewish new year. Families attend synagogue, hear the shofar (a ram's horn) and dip apples in honey, hoping for a sweet year ahead.",
-    "traditions": [
-      "Hearing the shofar blown at synagogue",
-      "Dipping apple slices in honey for a sweet year"
-    ],
-    "food": "Apples and honey, and round challah bread.",
-    "funFact": "The date shifts each year because it follows the Hebrew calendar.",
-    "emoji": "🍎",
-    "sources": [
-      "https://en.wikipedia.org/wiki/Rosh_Hashanah"
     ]
   },
   {
@@ -246,26 +206,6 @@
     ]
   },
   {
-    "id": "chaul-chnam-thmey-cambodia",
-    "country": "Cambodia",
-    "place": "Villages across Cambodia",
-    "region": "Asia",
-    "newYearName": "Chaul Chnam Thmey",
-    "whenText": "Mid-April, over three days",
-    "month": 4,
-    "summary": "Cambodia's new year falls at the end of the harvest season. Families visit temples, offer food to monks, and play traditional games, and the celebration lasts for three days.",
-    "traditions": [
-      "Visiting pagodas to make offerings and bathe Buddha statues",
-      "Playing traditional village games"
-    ],
-    "food": "Shared family meals and offerings of food to monks.",
-    "funFact": "The name means \"Enter the New Year\" in Khmer.",
-    "emoji": "🛕",
-    "sources": [
-      "https://en.wikipedia.org/wiki/Cambodian_New_Year"
-    ]
-  },
-  {
     "id": "pohela-boishakh-bangladesh",
     "country": "Bangladesh",
     "place": "Villages and towns across Bangladesh",
@@ -282,7 +222,108 @@
     "funFact": "The Mangal Shobhajatra procession held on the day is on UNESCO's heritage list.",
     "emoji": "🎶",
     "sources": [
-      "https://en.wikipedia.org/wiki/Pohela_Boishakh"
+      "https://en.wikipedia.org/wiki/Pohela_Boishakh",
+      "https://ich.unesco.org/en/RL/mangal-shobhajatra-on-pohela-boishakh-00958"
+    ]
+  },
+  {
+    "id": "sardine-drop-eastport-maine",
+    "country": "United States",
+    "place": "Eastport, Maine",
+    "region": "North America",
+    "newYearName": "Sardine and Maple Leaf Drop",
+    "whenText": "Midnight on 31 December",
+    "month": 12,
+    "summary": "Eastport is the easternmost city in the continental United States and has the smallest population of any city in Maine. Since 2004 it has welcomed the new year with the drop of a sardine and a maple leaf.",
+    "traditions": [
+      "Watching a sardine and a maple leaf lowered at midnight",
+      "Welcoming the year in the easternmost city of the continental United States"
+    ],
+    "funFact": "Eastport is named for being the easternmost port in the United States.",
+    "emoji": "🐟",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Eastport,_Maine"
+    ]
+  },
+  {
+    "id": "willkakuti-tiwanaku-bolivia",
+    "country": "Bolivia",
+    "place": "Tiwanaku",
+    "region": "South America",
+    "newYearName": "Willkakuti (Aymara New Year)",
+    "whenText": "21 June, the southern winter solstice",
+    "month": 6,
+    "summary": "The Aymara new year, Willkakuti or Machaq Mara, marks the winter solstice in the Southern Hemisphere. The name means \"return of the sun\", and the archaeological site of Tiwanaku is its major celebration hub.",
+    "traditions": [
+      "Marking the winter solstice as the return of the sun",
+      "Counting years on the Aymara calendar, where 2013 was year 5521"
+    ],
+    "funFact": "Bolivia made the day a national holiday in 2009.",
+    "emoji": "🌞",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Willkakuti",
+      "https://en.wikipedia.org/wiki/Tiwanaku"
+    ]
+  },
+  {
+    "id": "kiritimati-first-new-year-kiribati",
+    "country": "Kiribati",
+    "place": "Kiritimati (Christmas Island)",
+    "region": "Oceania",
+    "newYearName": "New Year in the first time zone",
+    "whenText": "Midnight on 31 December, local time UTC+14",
+    "month": 12,
+    "summary": "Kiritimati sits in the world's furthest forward time zone, UTC+14. That makes it one of the first inhabited places on Earth to see New Year's Day, hours before the big cities.",
+    "traditions": [
+      "Welcoming the new year ahead of almost everywhere else",
+      "Living on a date line moved on purpose, so the island sits on the western side"
+    ],
+    "funFact": "Kiribati realigned the International Date Line in 1995, which put Kiritimati west of it even though it lies east of the 180th meridian.",
+    "emoji": "🌅",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Kiritimati",
+      "https://en.wikipedia.org/wiki/New_Year%27s_Eve"
+    ]
+  },
+  {
+    "id": "gisborne-first-sunrise-new-zealand",
+    "country": "New Zealand",
+    "place": "Gisborne, Tairāwhiti",
+    "region": "Oceania",
+    "newYearName": "First-sunrise New Year festival",
+    "whenText": "New Year's Eve and New Year's Day, in the southern summer",
+    "month": 1,
+    "summary": "Gisborne is on New Zealand's east coast and is described as one of the first cities in the world to see the sunrise at new year. It also hosts a new year festival.",
+    "traditions": [
+      "Greeting one of the year's earliest sunrises",
+      "Joining the town's new year festival"
+    ],
+    "funFact": "The \"first city to see the sun\" title is debated, since Nuku'alofa in Tonga and Apia in Samoa receive the sun at almost the same time.",
+    "emoji": "🌄",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Gisborne,_New_Zealand",
+      "https://en.wikipedia.org/wiki/New_Year%27s_Eve"
+    ]
+  },
+  {
+    "id": "bisket-jatra-bhaktapur-nepal",
+    "country": "Nepal",
+    "place": "Bhaktapur",
+    "region": "Asia",
+    "newYearName": "Bisket Jatra (Biska)",
+    "whenText": "April, around the Nepali solar new year",
+    "month": 4,
+    "summary": "In Bhaktapur, Biska Jatra began as a festival for Vaisakhi, the solar new year, with a long banner tied to a tall wooden pole. Chariots for the deities Bhairava and Bhadrakali were added later.",
+    "traditions": [
+      "Raising a long banner on a tall wooden pole",
+      "A chariot festival for Bhairava and his consort Bhadrakali"
+    ],
+    "food": "Juju dhau, the creamy \"king curd\" of Bhaktapur.",
+    "funFact": "In Bhaktapur and Thimi, Biska is the main celebration of the year.",
+    "emoji": "🛞",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Bisket_Jatra",
+      "https://en.wikipedia.org/wiki/Bhaktapur"
     ]
   }
 ]
