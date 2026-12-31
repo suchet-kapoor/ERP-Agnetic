@@ -3,6 +3,7 @@
 Goal: feels like video, almost no reading. One page, 16 full-screen looping
 generative scenes (canvas 2D), one poke-interaction per scene, details on demand.
 No images, video, audio files, external requests or dependencies. No emoji.
+Music is allowed only as in-browser synthesis (see Music below), never as files.
 Facts stay in the data file; scenes are decorative (`aria-hidden`).
 No claim that all places share one midnight: dates differ (Nyepi March, Willkakuti 21 June).
 
@@ -30,12 +31,21 @@ Plain browser script (no modules), registers:
 
 ## Page contract (built by scripts/build.mjs into dist/index.html + assets)
 - `<main>`: `<section class="reel" id="<id>" aria-labelledby="h-<id>" data-bg data-accent data-ink>` x16, 100svh, `scroll-snap-type: y mandatory`.
-- Each reel: `<canvas class="scene" aria-hidden="true">`, `<p class="timecode">` (dateShort + place), `<h2 id="h-<id>">` huge name (newYearName), `<p class="line">`, `<button class="more" aria-expanded>`; the sheet is a `<dialog>` or `<div role="dialog">` with summary, traditions, funFact, sources, whenText (focus trapped, Esc closes, focus restored).
+- Each reel: `<canvas class="scene" aria-hidden="true">`, `<p class="timecode">` (dateShort + place), `<h2 id="h-<id>">` huge name (newYearName), `<p class="line">`, `<div class="actions">` (flex row) holding `<button class="more" aria-expanded>` and `<button class="play" type="button" data-js-only hidden aria-pressed="false">Play music</button>`; the sheet is a `<dialog>` or `<div role="dialog">` with summary, traditions, funFact, sources, whenText (focus trapped, Esc closes, focus restored).
 - Cold-open reel at top: title "Sixteen new years" + hint. Chapter dots `<nav aria-label="Places">` of 16 `<button>`s (>=44px target).
 - Without JS: scenes are blank dark panels, text and `<details>` are fully usable, no dead controls.
-- Scripts in order: scenes/*.js, engine app.js. Hash `#<id>` syncs with the active reel.
+- Scripts in order: scenes/*.js, engine app.js, music.js (all deferred; music.js is copied to dist when present, and a build test requires it).
+- One footer note after `<main>`, outside the reels: "Music is synthesized in your browser, inspired by regional scales. It is not a recording." The "Play music" label is exempt from the 25-word reel count (kept to 2 words, and hidden until JS). Hash `#<id>` syncs with the active reel.
 - Engine: one rAF loop only for the reel >=60% visible; paused when hidden; 30fps cap; DPR<=2; canvas <=1280px long side; auto-halve work if frame >24ms for 1s (expose `input.quality` 0.5|1). prefers-reduced-motion: draw each scene once at `stillT`, no loop, no smooth scroll.
 - Keyboard parity for every pointer feature: ArrowKeys move input.x/y, Space/Enter = down/tap, PgUp/PgDn/Home/End move between reels, Esc closes sheet.
+
+## Music (src/site/music.js)
+Plain deferred script. On click of a reel's `.play`, it builds a synthesized ambient track for that place
+(Web Audio oscillators and gain; AudioContext is created inside the click path only). The button toggles
+`aria-pressed`; a second click stops. Never starts automatically; at most one track plays, and moving to
+another reel stops it (any `ny:activate` handler must check the on-state first; see SLOP rule 15). No audio files, `<audio>`, or `new Audio(`.
+Style: `.play` matches `.more` (flat, 3px border, min 44x44, `:focus-visible`). Pressed state is a filled
+accent background; the build sets `--on` (black or white, whichever contrasts more with the accent, >= 4.5:1) as the text colour.
 
 ## Anti-slop (enforced by test/slop.test.mjs, run in `npm test` and the pre-commit hook)
 See docs/SLOP.md.

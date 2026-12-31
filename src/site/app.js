@@ -161,6 +161,7 @@
     if (!reduced) { reseed(s); size(s); }
     setHash(s);
     markDots(s.id);
+    if (typeof CustomEvent === 'function' && document.dispatchEvent) document.dispatchEvent(new CustomEvent('ny:activate', { detail: { id: s.id } }));
     if (!reduced) startLoop();
   }
   function deactivate(s) {
