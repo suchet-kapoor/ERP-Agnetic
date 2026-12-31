@@ -11,3 +11,8 @@ lesser-known places, including new years that don't fall on 1 January
 npm test         # data, build, filter tests (Node >= 20, no dependencies)
 npm run build    # writes dist/ (open dist/index.html, or host on any static server)
 ```
+
+Deployed to GitHub Pages by `.github/workflows/pages.yml` on every push to `main`. All links are relative, so the same `dist/` also works on Vercel (output directory `dist`, build command `npm run build`).
+
+```
+```
