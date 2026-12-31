@@ -219,3 +219,12 @@ function makeEnvWithSheet() {
   };
   try { return { more, sheet, env: makeEnv() }; } finally { El.prototype.querySelector = orig; }
 }
+
+test('PageDown from the cold open goes to the FIRST reel, PageUp there does nothing', () => {
+  const a = recorder();
+  const e = makeEnv({ scenes: { a: a.scene } });
+  e.key('PageUp'); assert.equal(e.reels[0].scrolled || 0, 0);
+  e.key('PageDown');
+  assert.equal(e.reels[0].scrolled, 1);
+  assert.equal(e.reels[1].scrolled || 0, 0);
+});

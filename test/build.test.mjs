@@ -246,8 +246,9 @@ test('ORDER covers every id exactly once and drives reel order', async () => {
   assert.equal(new Set(ORDER).size, ORDER.length);
   const found = [...index.matchAll(/<section class="reel" id="([^"]+)"/g)].map((m) => m[1]);
   assert.deepEqual(found, ORDER);
-  assert.equal(ORDER[0], 'kiritimati-first-new-year-kiribati');
-  assert.throws(() => checkOrder(data, ORDER.slice(1)), /ORDER is missing id\(s\): kiritimati/);
+  assert.equal(ORDER[0], 'stonehaven-fireballs-scotland');
+  assert.equal(ORDER.at(-1), 'kiritimati-first-new-year-kiribati');
+  assert.throws(() => checkOrder(data, ORDER.slice(1)), /ORDER is missing id\(s\): stonehaven/);
   assert.throws(() => checkOrder(data, [...ORDER, 'nope']), /unknown id "nope"/);
   assert.throws(() => checkOrder(data, [...ORDER, ORDER[0]]), /twice/);
 });
