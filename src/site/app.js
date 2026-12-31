@@ -168,6 +168,7 @@
     if (active !== s) return;
     stopLoop();
     active = null;
+    if (typeof CustomEvent === 'function' && document.dispatchEvent) document.dispatchEvent(new CustomEvent('ny:activate', { detail: { id: null } }));
   }
 
   function go(i) {
@@ -250,6 +251,7 @@
       return;
     }
     if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (tgt && tgt.closest && tgt.closest('dialog')) return; // the credits dialog handles its own keys
     var tag = tgt && tgt.tagName;
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
     if (k === 'PageDown') { go(cur + 1); e.preventDefault(); }

@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync, mkdirSync, copyFileSync, rmSync, readdirSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync, rmSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, resolve } from 'node:path';
 
@@ -91,16 +91,90 @@ export function checkOrder(data, order = ORDER) {
   if (missing.length) throw new Error(`ORDER is missing id(s): ${missing.join(', ')}`);
 }
 
-// Text colour for the pressed Play button: black or white, whichever contrasts more with the accent.
-function lum(hex) {
-  const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
-    .map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
-  return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+// ---- Playlist (src/site/audio/playlist.json) ----
+const LANGS = ['en', 'hi'];
+const AUDIO_FILE_RE = /^[A-Za-z0-9][A-Za-z0-9._-]*\.(mp3|ogg)$/i;
+export const DEFAULT_AUDIO_DIR = resolve(root, 'src/site/audio');
+
+export function readPlaylist(audioDir = DEFAULT_AUDIO_DIR) {
+  const file = resolve(audioDir, 'playlist.json');
+  if (!existsSync(file)) throw new Error(`Playlist not found: ${file}`);
+  const raw = JSON.parse(readFileSync(file, 'utf8'));
+  return Array.isArray(raw) ? raw : raw && Array.isArray(raw.tracks) ? raw.tracks : raw;
 }
-export function onAccent(accent) {
-  const l = lum(accent);
-  return (l + 0.05) / 0.05 >= 1.05 / (l + 0.05) ? '#000000' : '#ffffff';
+
+// Checks every track and returns the normalised list the page embeds ({ id, title, artist, src, lang, ... }).
+export function validatePlaylist(list, audioDir = DEFAULT_AUDIO_DIR) {
+  if (!Array.isArray(list) || list.length === 0) throw new Error('Playlist must be a non-empty array (or { "tracks": [...] })');
+  const ids = new Set();
+  return list.map((t, i) => {
+    const at = `track ${i}${t && t.id ? ` (${t.id})` : ''}`;
+    const fail = (msg) => { throw new Error(`Invalid ${at}: ${msg}`); };
+    if (!t || typeof t !== 'object') fail('not an object');
+    if (!nonEmpty(t.id) || !ID_RE.test(t.id)) fail('id must be kebab-case (a-z, 0-9, hyphens)');
+    if (ids.has(t.id)) fail('duplicate id');
+    ids.add(t.id);
+    for (const k of ['title', 'artist', 'license', 'attribution']) if (!nonEmpty(t[k])) fail(`missing or empty "${k}"`);
+    if (!LANGS.includes(t.lang)) fail(`lang must be one of: ${LANGS.join(', ')}`);
+    // "file" is a plain name in the audio folder; a leading "audio/" (path relative to src/site) is accepted too.
+    const name = nonEmpty(t.file) ? t.file.replace(/^audio\//, '') : '';
+    if (!AUDIO_FILE_RE.test(name)) fail('file must be a plain file name ending in .mp3 or .ogg');
+    if (!existsSync(resolve(audioDir, name)) || !statSync(resolve(audioDir, name)).isFile()) fail(`file not found: ${t.file}`);
+    for (const k of ['licenseUrl', 'sourceUrl']) if (!safeHref(t[k])) fail(`"${k}" must be a valid https:// URL`);
+    for (const k of ['title', 'artist', 'license', 'attribution'])
+      if (EMOJI_RE.test(t[k])) fail(`"${k}" contains an emoji`);
+    return {
+      id: t.id, title: t.title.trim(), artist: t.artist.trim(), src: `audio/${name}`, lang: t.lang,
+      license: t.license.trim(), licenseUrl: safeHref(t.licenseUrl), sourceUrl: safeHref(t.sourceUrl), attribution: t.attribution.trim(),
+    };
+  });
 }
+
+const ICON = {
+  prev: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><rect x="5" y="5" width="3" height="14" rx="1" fill="currentColor"/><path d="M19 5.5v13L9.5 12z" fill="currentColor"/></svg>',
+  play: '<svg class="i-play" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>',
+  pause: '<svg class="i-pause" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg>',
+  next: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><rect x="16" y="5" width="3" height="14" rx="1" fill="currentColor"/><path d="M5 5.5v13L14.5 12z" fill="currentColor"/></svg>',
+  stop: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>',
+};
+
+function playerHtml() {
+  return `<div class="player" role="group" aria-label="Music player" data-js-only hidden>
+<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+<button type="button" class="p-prev" aria-label="Previous">${ICON.prev}</button>
+<button type="button" class="p-play" aria-label="Play" aria-pressed="false">${ICON.play}${ICON.pause}</button>
+<button type="button" class="p-next" aria-label="Next">${ICON.next}</button>
+<button type="button" class="p-stop" aria-label="Stop">${ICON.stop}</button>
+<p class="np" role="status"></p>
+</div>`;
+}
+
+function creditItems(tracks) {
+  return tracks.map((t) => `<li><strong>${e(t.title)}</strong> by ${e(t.artist)}. ${e(t.attribution)} License: <a href="${e(t.licenseUrl)}" rel="noopener noreferrer" target="_blank">${e(t.license)}</a>. <a href="${e(t.sourceUrl)}" rel="noopener noreferrer" target="_blank">Source</a></li>`).join('\n');
+}
+
+function footerHtml(tracks) {
+  return `<footer class="note">
+<p>Songs are openly licensed; see credits.</p>
+<button type="button" class="credits-btn" data-js-only hidden aria-haspopup="dialog" aria-controls="credits">Music credits</button>
+<details class="credits-nojs">
+<summary>Music credits</summary>
+<ul>
+${creditItems(tracks)}
+</ul>
+</details>
+<dialog class="sheet" id="credits" aria-labelledby="credits-title">
+<h3 id="credits-title" class="sheet-title">Music credits</h3>
+<ul>
+${creditItems(tracks)}
+</ul>
+<button type="button" class="close">Close</button>
+</dialog>
+</footer>`;
+}
+
+// JSON inside a <script> must not be able to close the tag or open a comment.
+const inlineJson = (v) => JSON.stringify(v).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
 
 function details(d) {
   return `<p class="when">${e(d.whenText)}</p>
@@ -119,7 +193,7 @@ ${d.sources.map((s) => `<li><a href="${e(safeHref(s))}" rel="noopener noreferrer
 
 function reel(d) {
   const pal = `data-bg="${e(d.bg)}" data-accent="${e(d.accent)}" data-ink="${e(d.ink)}"`;
-  return `<section class="reel" id="${e(d.id)}" aria-labelledby="h-${e(d.id)}" ${pal} style="--bg:${e(d.bg)};--accent:${e(d.accent)};--ink:${e(d.ink)};--on:${onAccent(d.accent)}">
+  return `<section class="reel" id="${e(d.id)}" aria-labelledby="h-${e(d.id)}" ${pal} style="--bg:${e(d.bg)};--accent:${e(d.accent)};--ink:${e(d.ink)}">
 <canvas class="scene" aria-hidden="true" ${pal}></canvas>
 <div class="copy">
 <p class="timecode"><span class="date">${e(d.dateShort)}</span> <span class="place">${e(d.place)}</span></p>
@@ -131,7 +205,6 @@ ${details(d)}
 </details>
 <div class="actions">
 <button type="button" class="more" data-js-only hidden aria-expanded="false" aria-haspopup="dialog" aria-controls="sheet-${e(d.id)}" aria-label="More about ${e(d.newYearName)}">More</button>
-<button class="play" type="button" data-js-only hidden aria-pressed="false">Play music</button>
 </div>
 </div>
 <dialog class="sheet" id="sheet-${e(d.id)}" aria-labelledby="s-${e(d.id)}">
@@ -142,7 +215,7 @@ ${details(d)}
 </section>`;
 }
 
-function page(data, scripts) {
+function page(data, scripts, tracks) {
   const chapters = data.map((d) =>
     `<button type="button" data-js-only hidden data-target="${e(d.id)}" aria-label="${e(d.place)}"><span class="dot" aria-hidden="true" style="--dot:${e(d.accent)}"></span></button>`).join('\n');
   return `<!DOCTYPE html>
@@ -158,6 +231,7 @@ function page(data, scripts) {
 <body>
 <a class="skip-link" href="#main">Skip to the first place</a>
 <header class="cold" id="top">
+${playerHtml()}
 <h1>Sixteen new years</h1>
 <p class="hint">Scroll down. Touch each scene.</p>
 </header>
@@ -167,16 +241,18 @@ ${chapters}
 <main id="main">
 ${data.map(reel).join('\n')}
 </main>
-<footer class="note"><p>Music is synthesized in your browser, inspired by regional scales. It is not a recording.</p></footer>
+${footerHtml(tracks)}
+<script type="application/json" id="playlist">${inlineJson(tracks)}</script>
 ${scripts.map((f) => `<script src="${e(f)}" defer></script>\n`).join('')}</body>
 </html>
 `;
 }
 
-export function build(dataPath = resolve(root, 'src/data/celebrations.json'), outDir = resolve(root, 'dist')) {
+export function build(dataPath = resolve(root, 'src/data/celebrations.json'), outDir = resolve(root, 'dist'), audioDir = process.env.NY_AUDIO_DIR ? resolve(process.env.NY_AUDIO_DIR) : DEFAULT_AUDIO_DIR) {
   const raw = JSON.parse(readFileSync(dataPath, 'utf8'));
   validate(raw);
   checkOrder(raw);
+  const tracks = validatePlaylist(readPlaylist(audioDir), audioDir);
   const byId = new Map(raw.map((d) => [d.id, d]));
   const data = ORDER.map((id) => byId.get(id));
 
@@ -186,14 +262,15 @@ export function build(dataPath = resolve(root, 'src/data/celebrations.json'), ou
 
   rmSync(outDir, { recursive: true, force: true });
   mkdirSync(outDir, { recursive: true });
-  // music.js is optional while it is being written; test/build.test.mjs requires it.
-  const hasMusic = existsSync(resolve(site, 'music.js'));
-  const scripts = [...scenes.map((f) => `scenes/${f}`), 'app.js', ...(hasMusic ? ['music.js'] : [])];
-  writeFileSync(resolve(outDir, 'index.html'), page(data, scripts));
-  for (const f of ['style.css', 'app.js', ...(hasMusic ? ['music.js'] : [])]) copyFileSync(resolve(site, f), resolve(outDir, f));
+  const scripts = [...scenes.map((f) => `scenes/${f}`), 'app.js', 'player.js'];
+  writeFileSync(resolve(outDir, 'index.html'), page(data, scripts, tracks));
+  for (const f of ['style.css', 'app.js', 'player.js']) copyFileSync(resolve(site, f), resolve(outDir, f));
   if (scenes.length) mkdirSync(resolve(outDir, 'scenes'), { recursive: true });
   for (const f of scenes) copyFileSync(resolve(scenesDir, f), resolve(outDir, 'scenes', f));
-  console.log(`Built ${data.length} reels and ${scenes.length} scene files into ${outDir}`);
+  // Only the files the playlist names are copied; playlist.json itself is inlined into index.html.
+  mkdirSync(resolve(outDir, 'audio'), { recursive: true });
+  for (const t of tracks) copyFileSync(resolve(audioDir, t.src.slice('audio/'.length)), resolve(outDir, t.src));
+  console.log(`Built ${data.length} reels, ${scenes.length} scene files and ${tracks.length} tracks into ${outDir}`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) build();

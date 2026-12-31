@@ -1,0 +1,35 @@
+[
+  {
+    "id": "silence-one",
+    "title": "Silence One",
+    "artist": "Fixture Artist",
+    "file": "silence-one.mp3",
+    "lang": "en",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "sourceUrl": "https://example.org/fixture/silence-one",
+    "attribution": "Fixture silence by the test suite, no rights reserved."
+  },
+  {
+    "id": "silence-two",
+    "title": "Silence Two",
+    "artist": "Fixture Artist",
+    "file": "silence-two.mp3",
+    "lang": "hi",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "sourceUrl": "https://example.org/fixture/silence-two",
+    "attribution": "Fixture silence by the test suite, no rights reserved."
+  },
+  {
+    "id": "silence-three",
+    "title": "Silence Three",
+    "artist": "Fixture Artist",
+    "file": "silence-three.ogg",
+    "lang": "en",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "sourceUrl": "https://example.org/fixture/silence-three",
+    "attribution": "Fixture silence by the test suite, no rights reserved."
+  }
+]

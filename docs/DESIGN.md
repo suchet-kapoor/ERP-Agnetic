@@ -2,8 +2,8 @@
 
 Goal: feels like video, almost no reading. One page, 16 full-screen looping
 generative scenes (canvas 2D), one poke-interaction per scene, details on demand.
-No images, video, audio files, external requests or dependencies. No emoji.
-Music is allowed only as in-browser synthesis (see Music below), never as files.
+No images, video, external requests or dependencies. No emoji.
+Music is a playlist of openly licensed songs (mp3/ogg in `src/site/audio/`, see Music below), played by one global player.
 Facts stay in the data file; scenes are decorative (`aria-hidden`).
 No claim that all places share one midnight: dates differ (Nyepi March, Willkakuti 21 June).
 
@@ -31,21 +31,36 @@ Plain browser script (no modules), registers:
 
 ## Page contract (built by scripts/build.mjs into dist/index.html + assets)
 - `<main>`: `<section class="reel" id="<id>" aria-labelledby="h-<id>" data-bg data-accent data-ink>` x16, 100svh, `scroll-snap-type: y mandatory`.
-- Each reel: `<canvas class="scene" aria-hidden="true">`, `<p class="timecode">` (dateShort + place), `<h2 id="h-<id>">` huge name (newYearName), `<p class="line">`, `<div class="actions">` (flex row) holding `<button class="more" aria-expanded>` and `<button class="play" type="button" data-js-only hidden aria-pressed="false">Play music</button>`; the sheet is a `<dialog>` or `<div role="dialog">` with summary, traditions, funFact, sources, whenText (focus trapped, Esc closes, focus restored).
+- Each reel: `<canvas class="scene" aria-hidden="true">`, `<p class="timecode">` (dateShort + place), `<h2 id="h-<id>">` huge name (newYearName), `<p class="line">`, `<div class="actions">` holding `<button class="more" aria-expanded>`; the sheet is a `<dialog>` or `<div role="dialog">` with summary, traditions, funFact, sources, whenText (focus trapped, Esc closes, focus restored).
 - Cold-open reel at top: title "Sixteen new years" + hint. Chapter dots `<nav aria-label="Places">` of 16 `<button>`s (>=44px target).
 - Without JS: scenes are blank dark panels, text and `<details>` are fully usable, no dead controls.
-- Scripts in order: scenes/*.js, engine app.js, music.js (all deferred; music.js is copied to dist when present, and a build test requires it).
-- One footer note after `<main>`, outside the reels: "Music is synthesized in your browser, inspired by regional scales. It is not a recording." The "Play music" label is exempt from the 25-word reel count (kept to 2 words, and hidden until JS). Hash `#<id>` syncs with the active reel.
+- Scripts in order: scenes/*.js, engine app.js, player.js (all deferred), plus the inert `<script type="application/json" id="playlist">`.
+- One footer after `<main>`, outside the reels: the note "Songs are openly licensed; see credits.", a "Music credits" button (`data-js-only`) that opens `<dialog id="credits">`, and a `<details class="credits-nojs">` with the same list for no-JS. Each entry: title, artist, attribution, license link, source link (CC-BY needs this). Hash `#<id>` syncs with the active reel.
 - Engine: one rAF loop only for the reel >=60% visible; paused when hidden; 30fps cap; DPR<=2; canvas <=1280px long side; auto-halve work if frame >24ms for 1s (expose `input.quality` 0.5|1). prefers-reduced-motion: draw each scene once at `stillT`, no loop, no smooth scroll.
 - Keyboard parity for every pointer feature: ArrowKeys move input.x/y, Space/Enter = down/tap, PgUp/PgDn/Home/End move between reels, Esc closes sheet.
 
-## Music (src/site/music.js)
-Plain deferred script. On click of a reel's `.play`, it builds a synthesized ambient track for that place
-(Web Audio oscillators and gain; AudioContext is created inside the click path only). The button toggles
-`aria-pressed`; a second click stops. Never starts automatically; at most one track plays, and moving to
-another reel stops it (any `ny:activate` handler must check the on-state first; see SLOP rule 15). No audio files, `<audio>`, or `new Audio(`.
-Style: `.play` matches `.more` (flat, 3px border, min 44x44, `:focus-visible`). Pressed state is a filled
-accent background; the build sets `--on` (black or white, whichever contrasts more with the accent, >= 4.5:1) as the text colour.
+## Music (src/site/player.js, src/site/audio/)
+**Playlist.** `src/site/audio/playlist.json` is an array (or `{ "tracks": [...] }`) of
+`{ id, title, artist, file, lang, license, licenseUrl, sourceUrl, attribution }`. `id` is kebab-case and unique,
+`file` is a plain file name in `src/site/audio/` ending in `.mp3` or `.ogg`, `lang` is `en` or `hi`, both URLs are `https://`.
+`scripts/build.mjs` validates it (the build fails with a message naming the track), inlines the normalised list
+(`src` = `audio/<file>`) into `<script type="application/json" id="playlist">`, and copies the listed files to `dist/audio/`
+(`playlist.json` itself is not copied). `NY_AUDIO_DIR` points the build at another folder (tests use `test/fixtures/audio-playlist/` until real audio exists).
+
+**Capsule.** One `<div class="player" role="group" aria-label="Music player" data-js-only hidden>` inside `<header>`, outside every reel,
+`position: fixed` top-left (clear of the right-edge chapter dots and the bottom-left titles). Four icon-only buttons in order:
+Previous, Play/Pause (label toggles `Play`/`Pause`, `aria-pressed`), Next, Stop; inline SVG, `aria-label`, 44x44 px, `:focus-visible`.
+Flat colour from the active reel (`--ink` on translucent `--bg`; player.js copies the reel's palette on `ny:activate`).
+Resting opacity 0.45 (never below 0.35), full on hover, focus-within, touch (`hover: none`) and for 3s after any interaction or track change.
+A 3-bar CSS equalizer animates only while playing and is off under `prefers-reduced-motion`. A one-line mono label ("title - artist") fades in on hover, focus and track change.
+
+**Behaviour.** `new Audio()` is created lazily on the first Play (click, or the `M` key), `preload = 'none'`, volume 0.8, never autoplay, nothing stored.
+Next/Previous wrap. While paused they only change the selection. `ended` advances. An `error` skips to the next track; after one full loop of failures it pauses and shows "Track unavailable".
+Stop pauses, rewinds to 0 and resets to track 1. `M` toggles play/pause unless focus is in an input. Media Session metadata and handlers (play, pause, previoustrack, nexttrack, stop) are set inside try/catch.
+Music may continue in a background tab.
+
+## Adding your own song
+Copy an `.mp3` or `.ogg` into `src/site/audio/`, add an entry to `src/site/audio/playlist.json` (fields above, with the license and source), run `npm run check`.
 
 ## Anti-slop (enforced by test/slop.test.mjs, run in `npm test` and the pre-commit hook)
 See docs/SLOP.md.

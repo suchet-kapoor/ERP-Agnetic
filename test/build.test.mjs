@@ -1,7 +1,10 @@
 import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync, readdirSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
+import { audioDir, hasRealAudio, FIXTURE_AUDIO_DIR } from './helpers/audio.mjs';
+import { parseHtml, walk, isEl, classes } from './helpers/html.mjs';
+import { parseRules, declarations, toPx } from './helpers/css.mjs';
 
 const root = new URL('../', import.meta.url);
 const p = (f) => new URL(f, root);
@@ -9,7 +12,7 @@ const data = JSON.parse(readFileSync(p('src/data/celebrations.json'), 'utf8'));
 const mod = () => import(new URL('scripts/build.mjs', root));
 let index;
 before(() => {
-  execFileSync('node', ['scripts/build.mjs'], { cwd: root, stdio: 'pipe' });
+  execFileSync('node', ['scripts/build.mjs'], { cwd: root, stdio: 'pipe', env: { ...process.env, NY_AUDIO_DIR: audioDir() } });
   index = readFileSync(p('dist/index.html'), 'utf8');
 });
 const reelHtml = (id) => {
@@ -80,60 +83,162 @@ test('visible words per reel (title, line, timecode) are at most 25', () => {
     assert.ok(n <= 25, `${d.id}: ${n} words`);
   }
 });
-test('scripts: scenes in sorted order, then app.js, then music.js, all deferred', () => {
+test('scripts: scenes in sorted order, then app.js, then player.js, all deferred; no music.js', () => {
   const srcs = [...index.matchAll(/<script src="([^"]+)" defer><\/script>/g)].map((m) => m[1]);
-  assert.deepEqual(srcs.slice(-2), ['app.js', 'music.js']);
+  assert.deepEqual(srcs.slice(-2), ['app.js', 'player.js']);
   const dir = p('src/site/scenes/');
   const scenes = existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.js')).sort() : [];
   assert.deepEqual(srcs.slice(0, -2), scenes.map((f) => `scenes/${f}`));
   for (const s of srcs) assert.ok(existsSync(p(`dist/${s}`)), s);
-  assert.equal((index.match(/<script/g) || []).length, srcs.length);
+  assert.equal((index.match(/<script/g) || []).length, srcs.length + 1, 'deferred scripts plus the playlist JSON');
+  assert.ok(!existsSync(p('src/site/music.js')) && !existsSync(p('dist/music.js')));
+  assert.ok(!/class="play"|Play music|synthesi/i.test(index));
+  assert.equal(readFileSync(p('dist/player.js'), 'utf8'), readFileSync(p('src/site/player.js'), 'utf8'));
+  assert.ok(statSync(p('src/site/player.js')).size <= 10 * 1024, 'player.js <= 10KB');
 });
-test('src/site/music.js exists and is copied to dist (fails until the music script is delivered)', () => {
-  assert.ok(existsSync(p('src/site/music.js')), 'src/site/music.js is missing');
-  assert.ok(existsSync(p('dist/music.js')), 'dist/music.js is missing');
-  assert.equal(readFileSync(p('dist/music.js'), 'utf8'), readFileSync(p('src/site/music.js'), 'utf8'));
+
+// ---- music player capsule ----
+const tree = () => parseHtml(index);
+const find = (pred) => [...walk(tree())].filter((n) => isEl(n) && pred(n));
+const textIn = (n) => (n.children || []).map((c) => (c.text !== undefined ? c.text : textIn(c))).join('');
+test('capsule: one hidden-until-JS group inside <header> before the h1, outside every .reel', () => {
+  const caps = find((n) => classes(n).includes('player'));
+  assert.equal(caps.length, 1);
+  const cap = caps[0];
+  assert.ok(cap.attrs.hidden !== undefined && cap.attrs['data-js-only'] !== undefined);
+  assert.equal(cap.attrs.role, 'group');
+  assert.ok(cap.attrs['aria-label']);
+  assert.equal(cap.parent.tag, 'header');
+  const siblings = cap.parent.children.filter(isEl);
+  assert.ok(siblings.indexOf(cap) < siblings.findIndex((n) => n.tag === 'h1'), 'before the title');
+  for (let n = cap.parent; n; n = n.parent) assert.ok(!(n.tag === 'section' && classes(n).includes('reel')), 'not inside a reel');
+  assert.ok(index.indexOf('class="player"') < index.indexOf('<section class="reel"'));
 });
-test('every reel has the exact Play music button next to More inside .actions in .copy', () => {
-  const PLAY = '<button class="play" type="button" data-js-only hidden aria-pressed="false">Play music</button>';
-  for (const d of data) {
-    const r = reelHtml(d.id);
-    assert.equal(r.split(PLAY).length - 1, 1, `${d.id}: one exact play button`);
-    assert.equal((r.match(/class="play"/g) || []).length, 1, d.id);
-    const m = r.match(/<div class="copy">[\s\S]*?<div class="actions">\n(<button type="button" class="more"[^\n]*<\/button>)\n([^\n]*)\n<\/div>\n<\/div>/);
-    assert.ok(m, `${d.id}: .actions row inside .copy`);
-    assert.equal(m[2], PLAY, d.id);
-    assert.ok(!/<dialog[\s\S]*class="play"[\s\S]*<\/dialog>/.test(r), 'no play button in the sheet');
-    assert.match(r, new RegExp(`--on:#(000000|ffffff)">`));
+test('capsule: exactly four buttons in order Previous, Play/Pause, Next, Stop with aria-labels and inline SVG icons', () => {
+  const cap = find((n) => classes(n).includes('player'))[0];
+  const buttons = [...walk(cap)].filter((n) => isEl(n) && n.tag === 'button');
+  assert.equal(buttons.length, 4);
+  assert.deepEqual(buttons.map((b) => b.attrs['aria-label']), ['Previous', 'Play', 'Next', 'Stop']);
+  assert.ok(buttons.every((b) => b.attrs.type === 'button'));
+  assert.equal(buttons[1].attrs['aria-pressed'], 'false');
+  for (const b of buttons) {
+    assert.equal([...walk(b)].filter((n) => isEl(n) && n.tag === 'svg').length, b === buttons[1] ? 2 : 1, 'inline svg icon');
+    assert.equal(textIn(b).trim(), '', 'icon-only');
+    assert.ok(![...walk(b)].some((n) => isEl(n) && (n.tag === 'img' || n.attrs.href || n.attrs.src)), 'no images or external refs');
   }
+  assert.ok(!/\p{Extended_Pictographic}/u.test(cap.children.map(textIn).join('')));
 });
-test('Play music label is at most 2 words and exempt from the per-reel word count', () => {
-  assert.ok('Play music'.split(/\s+/).length <= 2);
+test('capsule CSS: >=44px buttons, flat colours from the reel palette, opacity floor, focus, no effects', () => {
+  const rules = parseRules(readFileSync(p('dist/style.css'), 'utf8'));
+  const decl = (sel, at = null) => rules.filter((r) => r.selector === sel && (at === null || r.at.join() === at)).flatMap((r) => declarations(r.body));
+  const get = (list, k) => (list.find(([n]) => n === k) || [])[1];
+  const btn = decl('.player button');
+  assert.ok(toPx(get(btn, 'min-width')) >= 44 && toPx(get(btn, 'min-height')) >= 44);
+  assert.ok(toPx(get(btn, 'width')) >= 44 && toPx(get(btn, 'height')) >= 44);
+  const cap = decl('.player');
+  assert.equal(get(cap, 'position'), 'fixed');
+  assert.equal(get(cap, 'top'), '0.75rem');
+  assert.equal(get(cap, 'left'), '0.75rem');
+  assert.ok(!cap.some(([k]) => k === 'right'), 'stays clear of the right-edge chapter dots');
+  assert.match(get(cap, 'max-width'), /100% - 4\.5rem/);
+  assert.equal(get(cap, 'color'), 'var(--ink)');
+  assert.ok(cap.filter(([k]) => k === 'background').some(([, v]) => v === 'var(--bg)'));
+  assert.ok(cap.filter(([k]) => k === 'background').some(([, v]) => /color-mix\(.*var\(--bg\)/.test(v)), 'translucent --bg');
+  const rest = parseFloat(get(cap, 'opacity'));
+  assert.ok(rest >= 0.35 && rest <= 0.5, `resting opacity ${rest}`);
+  for (const r of rules) for (const [k, v] of declarations(r.body)) if (k === 'opacity' && /^\.player(?![\w-])/.test(r.selector) && !/\.np/.test(r.selector)) assert.ok(parseFloat(v) >= 0.35, `${r.selector} opacity ${v}`);
+  const full = rules.filter((r) => /\.player:hover/.test(r.selector) && /opacity: 1/.test(r.body)).map((r) => r.selector).join();
+  assert.match(full, /:focus-within/);
+  assert.match(full, /\.player\.awake/);
+  assert.ok(rules.some((r) => /hover: none/.test(r.at.join()) && /\.player/.test(r.selector) && /opacity: 1/.test(r.body)), 'full opacity on touch');
+  assert.ok(!/gradient|backdrop-filter|box-shadow/.test(JSON.stringify(cap)));
+  assert.ok(get(cap, 'z-index') > 20, 'above chapter dots');
+  assert.ok(toPx(get(cap, 'border-radius')) < 999);
+  assert.match(get(decl('.np'), 'font-family'), /mono/);
+  assert.equal(get(decl('.np'), 'opacity'), '0');
 });
-test('footer note is outside the reels and says the music is synthesized', () => {
-  const note = 'Music is synthesized in your browser, inspired by regional scales. It is not a recording.';
-  assert.equal(index.split(note).length - 1, 1);
-  const footer = index.match(/<footer class="note"><p>([^<]*)<\/p><\/footer>/);
-  assert.ok(footer && footer[1] === note);
-  assert.ok(index.indexOf(footer[0]) > index.lastIndexOf('</section>'), 'footer after the last reel');
-  assert.ok(note.split(/\s+/).length <= 25);
+test('capsule CSS: equalizer animates only while playing and is switched off under reduced motion', () => {
+  const rules = parseRules(readFileSync(p('dist/style.css'), 'utf8'));
+  const anim = rules.filter((r) => /animation/.test(r.body) && /\.eq/.test(r.selector));
+  assert.ok(anim.length >= 1);
+  for (const r of anim) assert.ok(r.at.length > 0 || /\.is-playing/.test(r.selector), `${r.selector} must need .is-playing or the reduce block`);
+  assert.ok(!rules.some((r) => /^\.eq i$/.test(r.selector) && /animation/.test(r.body) && !r.at.length), 'idle bars do not animate');
+  const reduce = rules.filter((r) => r.at.some((a) => /prefers-reduced-motion:\s*reduce/.test(a)));
+  assert.ok(reduce.some((r) => /\.eq i/.test(r.selector) && /animation: none/.test(r.body)), 'explicit .eq reduced-motion rule');
+  assert.ok(reduce.some((r) => /transition: none/.test(r.body)));
+  assert.ok(rules.some((r) => /\.player\s+\[aria-pressed='true'\]\s+\.i-pause|\.player \[aria-pressed='true'\] \.i-pause/.test(r.selector)), 'icon swap by aria-pressed');
 });
-test('pressed Play button: accent fill with >= 4.5:1 text (--on) for every reel', async () => {
-  const { onAccent } = await mod();
-  const lum = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255)
-    .map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
-    .reduce((n, v, i) => n + v * [0.2126, 0.7152, 0.0722][i], 0);
-  const cr = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
-  for (const d of data) {
-    const r = reelHtml(d.id);
-    const on = r.match(/--on:(#[0-9a-f]{6})/)[1];
-    assert.equal(on, onAccent(d.accent));
-    assert.ok(cr(on, d.accent) >= 4.5, `${d.id}: ${on} on ${d.accent} = ${cr(on, d.accent).toFixed(2)}`);
-  }
-  const css = readFileSync(p('dist/style.css'), 'utf8');
-  assert.match(css, /\.play\[aria-pressed='true'\][^{]*\{[^}]*background: var\(--accent\)[^}]*color: var\(--on/);
-  assert.match(css, /\.more, \.play \{[^}]*border: 3px solid[^}]*min-height: 44px[^}]*min-width: 44px/);
-  assert.match(css, /\.actions \{ display: flex/);
+test('footer: openly-licensed note, credits button and dialog list every track with license and source links', () => {
+  const tracks = JSON.parse(index.match(/<script type="application\/json" id="playlist">([\s\S]*?)<\/script>/)[1]);
+  assert.ok(tracks.length >= 1);
+  const footer = index.match(/<footer class="note">[\s\S]*?<\/footer>/)[0];
+  assert.ok(index.indexOf(footer) > index.lastIndexOf('</section>'), 'footer after the last reel');
+  assert.ok(footer.includes('<p>Songs are openly licensed; see credits.</p>'));
+  assert.match(footer, /<button type="button" class="credits-btn" data-js-only hidden aria-haspopup="dialog" aria-controls="credits">Music credits<\/button>/);
+  const dlg = footer.match(/<dialog class="sheet" id="credits"[\s\S]*?<\/dialog>/)[0];
+  const lis = dlg.match(/<li>[\s\S]*?<\/li>/g);
+  assert.equal(lis.length, tracks.length);
+  tracks.forEach((t, i) => {
+    assert.ok(lis[i].includes(escapeText(t.title)) && lis[i].includes(escapeText(t.artist)) && lis[i].includes(escapeText(t.attribution)), t.id);
+    assert.ok(lis[i].includes(`href="${t.licenseUrl}"`) && lis[i].includes(`href="${t.sourceUrl}"`), t.id);
+    assert.ok(footer.split(`href="${t.sourceUrl}"`).length - 1 === 2, 'also in the no-JS details');
+  });
+  assert.match(footer, /<details class="credits-nojs">/);
+  assert.ok(!/synthesi|not a recording/i.test(index));
+});
+const escapeText = (v) => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+test('dist/audio holds exactly the playlist files (playlist.json is inlined)', () => {
+  const tracks = JSON.parse(index.match(/<script type="application\/json" id="playlist">([\s\S]*?)<\/script>/)[1]);
+  const files = readdirSync(p('dist/audio/')).sort();
+  assert.deepEqual(files, tracks.map((t) => t.src.replace('audio/', '')).sort());
+  for (const t of tracks) assert.deepEqual(readFileSync(p(`dist/${t.src}`)), readFileSync(`${audioDir()}/${t.src.replace('audio/', '')}`));
+  assert.ok(!/<\/script/i.test(index.match(/id="playlist">([\s\S]*?)<\/script>/)[1]));
+});
+test('the real src/site/audio (when present) builds and validates', async () => {
+  if (!hasRealAudio()) return; // fixture is used until the real playlist lands
+  const { readPlaylist, validatePlaylist, DEFAULT_AUDIO_DIR } = await mod();
+  const list = validatePlaylist(readPlaylist(DEFAULT_AUDIO_DIR), DEFAULT_AUDIO_DIR);
+  assert.ok(list.length >= 1);
+  assert.ok(list.every((t) => ['en', 'hi'].includes(t.lang)));
+});
+test('validatePlaylist rejects missing files, bad licences, bad URLs, bad lang, bad extensions and duplicate ids', async () => {
+  const { validatePlaylist, readPlaylist } = await mod();
+  const dir = FIXTURE_AUDIO_DIR;
+  const good = readPlaylist(dir);
+  assert.equal(validatePlaylist(good, dir).length, good.length);
+  assert.equal(validatePlaylist(good, dir)[0].src, `audio/${good[0].file}`);
+  assert.equal(validatePlaylist([{ ...good[0], file: `audio/${good[0].file}` }], dir)[0].src, `audio/${good[0].file}`, 'audio/ prefix accepted');
+  const t0 = good[0];
+  const bad = (patch, re) => assert.throws(() => validatePlaylist([{ ...t0, ...patch }], dir), re);
+  bad({ file: 'nope.mp3' }, /file not found: nope\.mp3/);
+  bad({ file: 'audio/../escape.mp3' }, /plain file name ending in \.mp3 or \.ogg/);
+  bad({ file: 'silence-one.wav' }, /\.mp3 or \.ogg/);
+  bad({ license: '' }, /"license"/);
+  bad({ license: undefined }, /"license"/);
+  bad({ attribution: ' ' }, /"attribution"/);
+  bad({ licenseUrl: 'http://example.org/l' }, /"licenseUrl" must be a valid https/);
+  bad({ licenseUrl: undefined }, /"licenseUrl"/);
+  bad({ sourceUrl: 'javascript:alert(1)' }, /"sourceUrl" must be a valid https/);
+  bad({ lang: 'fr' }, /lang must be one of: en, hi/);
+  bad({ id: 'Bad Id' }, /id must be kebab-case/);
+  bad({ title: 'Party \u{1F389}' }, /"title" contains an emoji/);
+  assert.throws(() => validatePlaylist([t0, { ...good[1], id: t0.id }], dir), /duplicate id/);
+  assert.throws(() => validatePlaylist([], dir), /non-empty/);
+  assert.throws(() => readPlaylist(`${dir}/missing-dir`), /Playlist not found/);
+});
+test('build() fails on an invalid playlist and never emits an incomplete dist', async () => {
+  const { mkdtempSync, writeFileSync, cpSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const { build } = await mod();
+  const dir = mkdtempSync(`${tmpdir()}/nyaud-`);
+  cpSync(FIXTURE_AUDIO_DIR, `${dir}/audio`, { recursive: true });
+  const pl = JSON.parse(readFileSync(`${dir}/audio/playlist.json`, 'utf8'));
+  const run = (list) => { writeFileSync(`${dir}/audio/playlist.json`, JSON.stringify(list)); build(p('src/data/celebrations.json'), `${dir}/out`, `${dir}/audio`); };
+  assert.doesNotThrow(() => run(pl));
+  assert.throws(() => run([{ ...pl[0], file: 'gone.mp3' }]), /file not found/);
+  assert.throws(() => run([{ ...pl[0], license: '' }]), /"license"/);
+  assert.throws(() => run([pl[0], pl[0]]), /duplicate id/);
+  assert.throws(() => build(p('src/data/celebrations.json'), `${dir}/out`, `${dir}/none`), /Playlist not found/);
 });
 test('ORDER covers every id exactly once and drives reel order', async () => {
   const { ORDER, checkOrder } = await mod();
