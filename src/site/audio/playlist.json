@@ -1,0 +1,123 @@
+[
+  {
+    "id": "auld-lang-syne-bautsch",
+    "title": "Auld Lang Syne (sung)",
+    "artist": "Bautsch",
+    "lang": "en",
+    "file": "audio/auld-lang-syne-bautsch.ogg",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:AuldLangSyne.ogg",
+    "attribution": "\"Auld Lang Syne\" (sung) by Bautsch, CC0 1.0 (no attribution required), via Wikimedia Commons."
+  },
+  {
+    "id": "niraas-nahi-hone-dega",
+    "title": "Niraas Nahi Hone Dega (Purvanchali bhajan)",
+    "artist": "Balone21",
+    "lang": "hi",
+    "file": "audio/niraas-nahi-hone-dega.ogg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Niraas_Nahi_Hone_Dega_-_Purvanchali-Bhojpuri-Awadhi_Bhajan.ogg",
+    "attribution": "\"Niraas Nahi Hone Dega - Purvanchali-Bhojpuri-Awadhi Bhajan\" by Balone21, CC BY-SA 4.0, via Wikimedia Commons."
+  },
+  {
+    "id": "children-go-where-i-send-thee",
+    "title": "Children Go Where I Send Thee",
+    "artist": "Traditional, sung by Makemi",
+    "lang": "en",
+    "file": "audio/children-go-where-i-send-thee.ogg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Children_Go_Where_I_Send_Thee.ogg",
+    "attribution": "\"Children Go Where I Send Thee\" (traditional song, recorded 2006) by Wikimedia user Makemi, CC BY-SA 3.0, via Wikimedia Commons."
+  },
+  {
+    "id": "kirtan-in-hindi-hauz-khas",
+    "title": "Hindi Kirtan, Hauz Khas, New Delhi",
+    "artist": "Subhashish Panigrahi (recording)",
+    "lang": "hi",
+    "file": "audio/kirtan-in-hindi-hauz-khas.ogg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kirtana_in_Hindi.ogg",
+    "attribution": "\"Kirtana in Hindi\" by Subhashish Panigrahi, CC BY-SA 3.0, via Wikimedia Commons."
+  },
+  {
+    "id": "christmas-where-are-you-this-year",
+    "title": "Christmas (Where Are You This Year)",
+    "artist": "Craig Yarnold (Buck09)",
+    "lang": "en",
+    "file": "audio/christmas-where-are-you-this-year.ogg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Christmas_(Where_Are_You_This_Year).ogg",
+    "attribution": "\"Christmas (Where Are You This Year)\" by Craig Yarnold (Buck09), additional vocals Cinthia Mashburn, CC BY-SA 3.0, via Wikimedia Commons."
+  },
+  {
+    "id": "hai-gokul-ghar-ke-chora-gauhar-jaan",
+    "title": "Hai Gokul Ghar Ke Chora (Khyal Multani)",
+    "artist": "Gauhar Jaan (1904)",
+    "lang": "hi",
+    "file": "audio/hai-gokul-ghar-ke-chora-gauhar-jaan.ogg",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hai_Gokul_Ghar_Ke_Chora_-_Khyal_Multani.ogg",
+    "attribution": "Gauhar Jaan, 1904 recording (Gallica bpt6k129868q), public domain, via Wikimedia Commons. No attribution required."
+  },
+  {
+    "id": "hail-smiling-morn-edison-quartet",
+    "title": "Hail Smiling Morn",
+    "artist": "Edison Quartet (1904)",
+    "lang": "en",
+    "file": "audio/hail-smiling-morn-edison-quartet.ogg",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edison_Quartet_-_Hail_Smiling_Morn_(1904).ogg",
+    "attribution": "Edison Quartet, 1904 wax cylinder (archive.org/details/hail1904), public domain, via Wikimedia Commons. No attribution required."
+  },
+  {
+    "id": "krishna-madho-ram-narayan-gauhar-jaan",
+    "title": "Krishna Madho Ram Narayan",
+    "artist": "Gauhar Jaan (1904)",
+    "lang": "hi",
+    "file": "audio/krishna-madho-ram-narayan-gauhar-jaan.ogg",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Krishna_Madho_Ram_Narayan.ogg",
+    "attribution": "Gauhar Jaan, 1904 recording (Gallica bpt6k129859r), public domain, via Wikimedia Commons. No attribution required."
+  },
+  {
+    "id": "god-rest-you-merry-gentlemen",
+    "title": "God Rest You Merry, Gentlemen",
+    "artist": "The Carol Singers (1917)",
+    "lang": "en",
+    "file": "audio/god-rest-you-merry-gentlemen.ogg",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:God_Rest_You_Merry,_Gentlemen.ogg",
+    "attribution": "The Carol Singers, 1917 Edison Blue Amberol 3346 (UCSB Cylinder Archive), public domain, via Wikimedia Commons. No attribution required."
+  },
+  {
+    "id": "sherawali-maa-kumaon",
+    "title": "Sherawali Maa (traditional, Kumaon)",
+    "artist": "Yann (recording)",
+    "lang": "hi",
+    "file": "audio/sherawali-maa-kumaon.ogg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sherawali_Maa,_traditional_hindu_song,_Kumaon,_Uttarakhand.oga",
+    "attribution": "\"Sherawali Maa, traditional hindu song, Kumaon, Uttarakhand\" by Yann, CC BY-SA 4.0, via Wikimedia Commons."
+  },
+  {
+    "id": "auld-lang-syne-frank-stanley-1910",
+    "title": "Auld Lang Syne",
+    "artist": "Frank C. Stanley (1910)",
+    "lang": "en",
+    "file": "audio/auld-lang-syne-frank-stanley-1910.ogg",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Auld_Lang_Syne.ogg",
+    "attribution": "Frank C. Stanley, 1910 Indestructible Record 1267 (UCSB Cylinder Archive), public domain, via Wikimedia Commons. No attribution required."
+  }
+]

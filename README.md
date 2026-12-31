@@ -4,14 +4,19 @@ A single scrolling page of 16 full-screen looping canvas scenes, one per New Yea
 celebration in a small or lesser-known place, including new years that don't fall
 on 1 January (Nowruz, Tsagaan Sar, Enkutatash, Willkakuti, Nyepi and more).
 Scroll or use PgUp/PgDn, poke each scene with the pointer or the arrow keys,
-and open "More" for the facts and sources. No images, audio files, video, emoji,
+and open "More" for the facts and sources. No images, video, emoji,
 external requests or runtime dependencies.
 
 ## Music
-Each reel has a "Play music" button. The music is synthesized in your browser with the Web Audio
-API (`src/site/music.js`), inspired by regional scales. It is not a recording and there are no
-audio files. Nothing plays until you press the button; press it again to stop. Without JavaScript
-the button is hidden.
+One small player sits at the top-left of every view: Previous, Play/Pause, Next, Stop (the `M` key
+toggles play/pause). It plays openly licensed songs from `src/site/audio/` (list in
+`src/site/audio/playlist.json`, credits in the footer dialog and `docs/AUDIO-LICENSES.md`). Nothing plays
+until you press Play, and without JavaScript the player is hidden.
+
+**Add your own song:** drop an `.mp3` or `.ogg` file into `src/site/audio/`, add an entry to
+`src/site/audio/playlist.json` (`id`, `title`, `artist`, `file`, `lang` en|hi, `license`, `licenseUrl`,
+`sourceUrl`, `attribution`), then run `npm run check`. The build rejects missing files, duplicate ids,
+missing license info and non-https links.
 
 - Design: `docs/DESIGN.md`, scene recipes: `docs/SCENES.md`, anti-slop rules: `docs/SLOP.md`
 - Data: `src/data/celebrations.json` (every entry cites sources)
