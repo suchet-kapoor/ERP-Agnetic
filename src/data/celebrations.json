@@ -1,0 +1,330 @@
+[
+  {
+    "id": "stonehaven-fireballs-scotland",
+    "country": "Scotland",
+    "place": "Stonehaven, Aberdeenshire",
+    "region": "Europe",
+    "newYearName": "Hogmanay Fireballs",
+    "whenText": "Midnight on 31 December",
+    "month": 12,
+    "summary": "In the small harbour town of Stonehaven, locals swing blazing balls of wire and rags on long chains as they march down the High Street at midnight. It is said to ward off bad spirits.",
+    "traditions": [
+      "Locals make fireballs from chicken wire filled with dry, flammable material",
+      "Swingers walk down the High Street swinging their fireballs on chains"
+    ],
+    "food": "Black bun and shortbread are classic Scottish Hogmanay treats.",
+    "funFact": "In 2003-04 high winds cancelled most Hogmanay events in Scotland, but the Stonehaven fireballs went ahead, with 42 swingers and about 6,000 watchers.",
+    "emoji": "🔥",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Hogmanay",
+      "https://en.wikipedia.org/wiki/Stonehaven",
+      "https://www.stonehavenfireballs.co.uk/"
+    ]
+  },
+  {
+    "id": "burning-of-the-clavie-burghead-scotland",
+    "country": "Scotland",
+    "place": "Burghead, Moray",
+    "region": "Europe",
+    "newYearName": "Burning of the Clavie",
+    "whenText": "11 January, the old New Year's Eve",
+    "month": 1,
+    "summary": "In the fishing village of Burghead, a barrel of burning tar called the Clavie is carried round the old part of town on \"old\" New Year's Eve. Scotland moved to the Gregorian calendar in 1752, and the village kept the old date.",
+    "traditions": [
+      "A crew of about 15 men, traditionally fishermen, take turns carrying the burning Clavie on a set route round the old town",
+      "The crew hands out smouldering embers to certain households"
+    ],
+    "funFact": "The church courts rebuked the village's young men for the custom in 1689, yet it survived.",
+    "emoji": "🔥",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Burghead"
+    ]
+  },
+  {
+    "id": "enkutatash-entoto-raguel-ethiopia",
+    "country": "Ethiopia",
+    "place": "Raguel Church, Mount Entoto, Addis Ababa",
+    "region": "Africa",
+    "newYearName": "Enkutatash",
+    "whenText": "11 September (12 September in Ethiopian leap years)",
+    "month": 9,
+    "summary": "Enkutatash is the Ethiopian New Year. Big celebrations take place around the country, notably at the Raguel Church on Mount Entoto, which rises to 3,200 m above Addis Ababa. Girls give friends bouquets of daisies.",
+    "traditions": [
+      "Going to church in the morning, then sharing a family meal",
+      "Girls in new clothes gather daisies (adey abeba), give friends bouquets and go door to door beating drums and singing \"Abebaye hoy\""
+    ],
+    "food": "Injera (flat bread) with wat (sauce). Chicken doro wat is the classic family dish.",
+    "funFact": "By tradition, Queen Makeda of Sheba returned to Ethiopia on 11 September and her followers welcomed her with jewels. Enkutatash means \"gift of jewels\".",
+    "emoji": "🌼",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Enkutatash",
+      "https://en.wikipedia.org/wiki/Mount_Entoto"
+    ]
+  },
+  {
+    "id": "songkran-luang-prabang-laos",
+    "country": "Laos",
+    "place": "Luang Prabang",
+    "region": "Asia",
+    "newYearName": "Pi Mai Lao (Lao New Year)",
+    "whenText": "Mid-April, over several days",
+    "month": 4,
+    "summary": "In the old royal town of Luang Prabang, the Lao new year is a mix of temple visits and friendly water splashing. People pour water over Buddha images and over each other to wash away the old year.",
+    "traditions": [
+      "Pouring scented water over Buddha statues at temples",
+      "Joyful water splashing in the streets"
+    ],
+    "food": "Sticky rice is a staple at Lao celebrations.",
+    "funFact": "Lao New Year is part of the wider Songkran tradition shared across mainland Southeast Asia.",
+    "emoji": "💦",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Songkran",
+      "https://en.wikipedia.org/wiki/Luang_Prabang"
+    ]
+  },
+  {
+    "id": "tsagaan-sar-mongolia",
+    "country": "Mongolia",
+    "place": "Family homes across Mongolia",
+    "region": "Asia",
+    "newYearName": "Tsagaan Sar (White Moon)",
+    "whenText": "First to third day of the first lunar month (18 February in 2026, 1 March in 2025)",
+    "month": 2,
+    "summary": "Tsagaan Sar, the White Moon, is the first day of the Mongolian lunisolar year. Families clean their homes, visit the eldest relative, greet with \"Amar baina uu?\" and share a feast with white dairy foods and buuz dumplings.",
+    "traditions": [
+      "Younger people greet elders with the zolgokh greeting, holding out their arms below the elder's, and the eldest receives each family member in turn",
+      "Cleaning the house the day before, then visiting relatives and exchanging gifts",
+      "Quarreling is taboo and reconciliation is encouraged"
+    ],
+    "food": "Ul boov, mutton, rice with curds, dairy products and buuz dumplings.",
+    "funFact": "Marco Polo described the Mongols dressing entirely in white for their new year feast in the 13th century, because white clothing was thought lucky.",
+    "emoji": "🌙",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Tsagaan_Sar"
+    ]
+  },
+  {
+    "id": "newroz-palangan-iran",
+    "country": "Iran",
+    "place": "Palangan, Kurdistan Province",
+    "region": "Middle East",
+    "newYearName": "Newroz (Kurdish Nowruz)",
+    "whenText": "Around the March equinox, with fires lit on the evening of 20 March",
+    "month": 3,
+    "summary": "Palangan is a Kurdish village of 821 people in Iran's Kurdistan Province. It features in photos of Newroz, the Kurdish spring new year, whose main symbol is lighting fires on the evening of 20 March.",
+    "traditions": [
+      "Lighting fires at the start of the evening of 20 March, which symbolise the end of winter and the arrival of spring",
+      "Wearing traditional coloured Kurdish clothes, dancing and jumping over the bonfire",
+      "Retelling the legend of a blacksmith who led villagers against a tyrant king and lit fires to celebrate"
+    ],
+    "funFact": "Residents of Palangan speak the endangered Hawrami dialect of Gorani, and the village was once an administrative centre of the Ardalan principality.",
+    "emoji": "🔥",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Palangan,_Kurdistan",
+      "https://en.wikipedia.org/wiki/Newroz_as_celebrated_by_Kurds"
+    ]
+  },
+  {
+    "id": "ano-viejo-sangolqui-ecuador",
+    "country": "Ecuador",
+    "place": "Sangolquí, Pichincha",
+    "region": "South America",
+    "newYearName": "Año Viejo",
+    "whenText": "Midnight on 31 December",
+    "month": 12,
+    "summary": "In Sangolquí, the Año Viejo brings performances and a contest of viejos (effigies of the old year) along the main street. As elsewhere in Ecuador, the effigies are burned at midnight on 31 December.",
+    "traditions": [
+      "Performances and a contest of viejos along Sangolquí's main street",
+      "Burning the monigote (effigy) on the street at midnight, often stuffed with firecrackers",
+      "Men dressed as widows (viudas) mourn the dying old year, and a satirical \"testament\" is read"
+    ],
+    "funFact": "The first recorded burning of años viejos in Ecuador dates from 1842.",
+    "emoji": "🔥",
+    "sources": [
+      "https://es.wikipedia.org/wiki/A%C3%B1o_viejo",
+      "https://en.wikipedia.org/wiki/Sangolqu%C3%AD"
+    ]
+  },
+  {
+    "id": "junkanoo-bahamas",
+    "country": "The Bahamas",
+    "place": "Nassau and Bahamian island communities",
+    "region": "North America",
+    "newYearName": "Junkanoo (New Year's Day parade)",
+    "whenText": "Boxing Day (26 December) and New Year's Day (1 January)",
+    "month": 1,
+    "summary": "Junkanoo is a Bahamian street parade with cowbells, drums and horns, and dazzling handmade costumes. It starts before sunrise on Boxing Day and again on New Year's Day.",
+    "traditions": [
+      "Rushing through the streets with cowbells, drums and horns",
+      "Wearing elaborate handmade costumes"
+    ],
+    "food": "Conch fritters and other Bahamian seafood.",
+    "funFact": "Junkanoo began in the era of slavery and is also practised in Jamaica and Belize.",
+    "emoji": "🥁",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Junkanoo"
+    ]
+  },
+  {
+    "id": "namahage-oga-japan",
+    "country": "Japan",
+    "place": "Oga, Akita Prefecture",
+    "region": "Asia",
+    "newYearName": "Namahage (New Year visit)",
+    "whenText": "New Year's Eve, 31 December",
+    "month": 12,
+    "summary": "On New Year's Eve in Oga, men in ogre masks and straw capes go door to door at night, asking whether any crybabies or naughty children are around. Parents may ask them to teach a lesson.",
+    "traditions": [
+      "Namahage walk in groups of two or three, wearing oni masks and straw coats (kede) and carrying wooden knives and a pail",
+      "Households traditionally welcome them with food and sake",
+      "The Namahage Sedo Festival at Shinzan Shrine, held since 1964, takes place in February"
+    ],
+    "funFact": "The name likely comes from \"fire rash peeling\": the blisters people got from sitting idly by the hearth. An old refrain was \"Blisters peeled yet?\"",
+    "emoji": "👹",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Namahage",
+      "https://en.wikipedia.org/wiki/Oga,_Akita"
+    ]
+  },
+  {
+    "id": "ogoh-ogoh-kesiman-denpasar-bali",
+    "country": "Indonesia",
+    "place": "Kesiman, Denpasar, Bali",
+    "region": "Asia",
+    "newYearName": "Nyepi and the ogoh-ogoh parade",
+    "whenText": "Evening before Nyepi, in March in recent years (Nyepi was 29 March 2025)",
+    "month": 3,
+    "summary": "Nyepi is the Balinese Saka New Year, kept in silence. On the evening before, neighbourhoods parade ogoh-ogoh statues. In Denpasar, this tradition began in the Puri Kesiman area.",
+    "traditions": [
+      "Each banjar (neighbourhood association) makes an ogoh-ogoh, shakes it while carrying it in the Pangrupukan parade, and later burns it, usually in the village cemetery field",
+      "On Nyepi itself, no one is allowed onto beaches or streets, and Bali's only airport closes"
+    ],
+    "funFact": "Early ogoh-ogoh from Banjar Kedaton in Kesiman Petilan were called onggokan, and mating dogs were a popular form, since Sasih Kesanga, the month of the Tawur Kesanga rite, is seen as the dogs' mating season.",
+    "emoji": "🗿",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Ogoh-ogoh",
+      "https://en.wikipedia.org/wiki/Nyepi"
+    ]
+  },
+  {
+    "id": "pohela-boishakh-ramna-batamul-dhaka-bangladesh",
+    "country": "Bangladesh",
+    "place": "Ramna Batamul, Ramna Park, Dhaka",
+    "region": "Asia",
+    "newYearName": "Pohela Boishakh",
+    "whenText": "14 April",
+    "month": 4,
+    "summary": "Pohela Boishakh in Dhaka begins at dawn under the banyan tree at Ramna Batamul in Ramna Park. The cultural group Chhayanaut welcomes the Bengali new year with music, and people wear red and white.",
+    "traditions": [
+      "Chhayanaut opens the day at dawn with Tagore's song \"Esho he Boishakh\" under the banyan tree",
+      "Women wear white sarees with red borders and men wear panjabi, while traditional music and dance are performed",
+      "Shopkeepers mark Haal Khata by closing the old accounts and opening a new ledger"
+    ],
+    "funFact": "Ramna Park was built in the British colonial era around a lake, and it hosts Dhaka's Bengali New Year celebrations every year.",
+    "emoji": "🎶",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Ramna_Park",
+      "https://en.wikipedia.org/wiki/Pohela_Boishakh"
+    ]
+  },
+  {
+    "id": "sardine-drop-eastport-maine",
+    "country": "United States",
+    "place": "Eastport, Maine",
+    "region": "North America",
+    "newYearName": "Sardine and Maple Leaf Drop",
+    "whenText": "Midnight on 31 December",
+    "month": 12,
+    "summary": "Eastport is the easternmost city in the continental United States and has the smallest population of any city in Maine. Since 2004 it has welcomed the new year with the drop of a sardine and a maple leaf.",
+    "traditions": [
+      "Watching a sardine and a maple leaf lowered at midnight",
+      "Welcoming the year in the easternmost city of the continental United States"
+    ],
+    "funFact": "Eastport is named for being the easternmost port in the United States.",
+    "emoji": "🐟",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Eastport,_Maine"
+    ]
+  },
+  {
+    "id": "willkakuti-tiwanaku-bolivia",
+    "country": "Bolivia",
+    "place": "Tiwanaku",
+    "region": "South America",
+    "newYearName": "Willkakuti (Aymara New Year)",
+    "whenText": "21 June, the southern winter solstice",
+    "month": 6,
+    "summary": "The Aymara new year, Willkakuti or Machaq Mara, marks the winter solstice in the Southern Hemisphere. The name means \"return of the sun\", and the archaeological site of Tiwanaku is its major celebration hub.",
+    "traditions": [
+      "Marking the winter solstice as the return of the sun",
+      "Counting years on the Aymara calendar, where 2013 was year 5521"
+    ],
+    "funFact": "Bolivia made the day a national holiday in 2009.",
+    "emoji": "🌞",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Willkakuti",
+      "https://en.wikipedia.org/wiki/Tiwanaku"
+    ]
+  },
+  {
+    "id": "kiritimati-first-new-year-kiribati",
+    "country": "Kiribati",
+    "place": "Kiritimati (Christmas Island)",
+    "region": "Oceania",
+    "newYearName": "New Year in the first time zone",
+    "whenText": "Midnight on 31 December, local time UTC+14",
+    "month": 12,
+    "summary": "Kiritimati sits in the world's furthest forward time zone, UTC+14. That makes it one of the first inhabited places on Earth to see New Year's Day, hours before the big cities.",
+    "traditions": [
+      "Welcoming the new year ahead of almost everywhere else",
+      "Living on a date line moved on purpose, so the island sits on the western side"
+    ],
+    "funFact": "Kiribati realigned the International Date Line in 1995, which put Kiritimati west of it even though it lies east of the 180th meridian.",
+    "emoji": "🌅",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Kiritimati",
+      "https://en.wikipedia.org/wiki/New_Year%27s_Eve"
+    ]
+  },
+  {
+    "id": "gisborne-first-sunrise-new-zealand",
+    "country": "New Zealand",
+    "place": "Gisborne, Tairāwhiti",
+    "region": "Oceania",
+    "newYearName": "First-sunrise New Year festival",
+    "whenText": "New Year's Eve and New Year's Day, in the southern summer",
+    "month": 1,
+    "summary": "Gisborne is on New Zealand's east coast and is described as one of the first cities in the world to see the sunrise at new year. It also hosts a new year festival.",
+    "traditions": [
+      "Greeting one of the year's earliest sunrises",
+      "Joining the town's new year festival"
+    ],
+    "funFact": "The \"first city to see the sun\" title is debated, since Nuku'alofa in Tonga and Apia in Samoa receive the sun at almost the same time.",
+    "emoji": "🌄",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Gisborne,_New_Zealand",
+      "https://en.wikipedia.org/wiki/New_Year%27s_Eve"
+    ]
+  },
+  {
+    "id": "bisket-jatra-bhaktapur-nepal",
+    "country": "Nepal",
+    "place": "Bhaktapur",
+    "region": "Asia",
+    "newYearName": "Bisket Jatra (Biska)",
+    "whenText": "April, around the Nepali solar new year",
+    "month": 4,
+    "summary": "In Bhaktapur, Biska Jatra began as a festival for Vaisakhi, the solar new year, with a long banner tied to a tall wooden pole. Chariots for the deities Bhairava and Bhadrakali were added later.",
+    "traditions": [
+      "Raising a long banner on a tall wooden pole",
+      "A chariot festival for Bhairava and his consort Bhadrakali"
+    ],
+    "food": "Juju dhau, the creamy \"king curd\" of Bhaktapur.",
+    "funFact": "In Bhaktapur and Thimi, Biska is the main celebration of the year.",
+    "emoji": "🛞",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Bisket_Jatra",
+      "https://en.wikipedia.org/wiki/Bhaktapur"
+    ]
+  }
+]
